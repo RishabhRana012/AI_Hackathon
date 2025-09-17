@@ -107,8 +107,8 @@ export function ProductSelector({
   const filteredProducts = userRole === "client" && userClientId 
     ? products.map(product => ({
         ...product,
-        clients: product.clients.filter(client => client.id === userClientId)
-      })).filter(product => product.clients.length > 0)
+        clients: (product.clients || []).filter(client => client.id === userClientId)
+      })).filter(product => (product.clients || []).length > 0)
     : products;
 
   return (
@@ -120,11 +120,11 @@ export function ProductSelector({
       
       {filteredProducts.map((product) => {
         const isProductExpanded = expandedProducts.has(product.id);
-        const totalServers = product.clients.reduce((acc, client) => 
-          acc + client.environments.reduce((envAcc, env) => envAcc + env.servers.length, 0), 0);
-        const healthyServers = product.clients.reduce((acc, client) => 
-          acc + client.environments.reduce((envAcc, env) => 
-            envAcc + env.servers.filter(s => s.status === "online").length, 0), 0);
+        const totalServers = (product.clients || []).reduce((acc, client) => 
+          acc + (client.environments || []).reduce((envAcc, env) => envAcc + (env.servers || []).length, 0), 0);
+        const healthyServers = (product.clients || []).reduce((acc, client) => 
+          acc + (client.environments || []).reduce((envAcc, env) => 
+            envAcc + (env.servers || []).filter(s => s.status === "online").length, 0), 0);
         
         return (
           <Card 
@@ -148,7 +148,7 @@ export function ProductSelector({
                         </div>
                         <div className="flex items-center gap-2">
                           <Badge variant="outline" className="text-xs">
-                            {product.clients.length} client{product.clients.length !== 1 ? "s" : ""}
+                            {(product.clients || []).length} client{(product.clients || []).length !== 1 ? "s" : ""}
                           </Badge>
                           <Badge variant="outline" className="text-xs">
                             {healthyServers}/{totalServers} servers
@@ -166,11 +166,11 @@ export function ProductSelector({
               
               <CollapsibleContent>
                 <div className="px-4 pb-4 space-y-3">
-                  {product.clients.map((client) => {
+                  {(product.clients || []).map((client) => {
                     const isClientExpanded = expandedClients.has(client.id);
-                    const clientServers = client.environments.reduce((acc, env) => acc + env.servers.length, 0);
-                    const clientHealthyServers = client.environments.reduce((acc, env) => 
-                      acc + env.servers.filter(s => s.status === "online").length, 0);
+                    const clientServers = (client.environments || []).reduce((acc, env) => acc + (env.servers || []).length, 0);
+                    const clientHealthyServers = (client.environments || []).reduce((acc, env) => 
+                      acc + (env.servers || []).filter(s => s.status === "online").length, 0);
                     
                     return (
                       <Card key={client.id} className={selectedClient === client.id ? "ring-1 ring-primary/50" : ""}>
@@ -189,7 +189,7 @@ export function ProductSelector({
                                   <div>
                                     <div className="font-medium text-sm">{client.name}</div>
                                     <div className="text-xs text-muted-foreground">
-                                      {client.environments.length} environment{client.environments.length !== 1 ? "s" : ""} • {clientHealthyServers}/{clientServers} servers
+                                      {(client.environments || []).length} environment{(client.environments || []).length !== 1 ? "s" : ""} • {clientHealthyServers}/{clientServers} servers
                                     </div>
                                   </div>
                                 </div>
@@ -200,8 +200,8 @@ export function ProductSelector({
                           
                           <CollapsibleContent>
                             <div className="px-3 pb-3 space-y-2">
-                              {client.environments.map((environment) => {
-                                const envHealthyServers = environment.servers.filter(s => s.status === "online").length;
+                              {(client.environments || []).map((environment) => {
+                                const envHealthyServers = (environment.servers || []).filter(s => s.status === "online").length;
                                 const isEnvSelected = selectedEnvironment === environment.id;
                                 
                                 return (
@@ -226,18 +226,18 @@ export function ProductSelector({
                                       </div>
                                       <div className="flex items-center gap-1">
                                         <span className="text-xs text-muted-foreground">
-                                          {envHealthyServers}/{environment.servers.length}
+                                          {envHealthyServers}/{(environment.servers || []).length}
                                         </span>
                                         <StatusIndicator 
-                                          status={envHealthyServers === environment.servers.length ? "online" : "warning"}
+                                          status={envHealthyServers === (environment.servers || []).length ? "online" : "warning"}
                                         />
                                       </div>
                                     </div>
                                     
-                                    {isEnvSelected && environment.servers.length > 0 && (
+                                    {isEnvSelected && (environment.servers || []).length > 0 && (
                                       <div className="mt-2 space-y-1">
                                         <div className="text-xs text-muted-foreground">Servers:</div>
-                                        {environment.servers.map((server) => (
+                                        {(environment.servers || []).map((server) => (
                                           <div 
                                             key={server.id}
                                             className="flex items-center gap-2 text-xs p-1"

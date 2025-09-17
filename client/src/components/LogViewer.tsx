@@ -19,6 +19,8 @@ interface LogEntry {
 
 interface LogViewerProps {
   selectedProduct?: string;
+  selectedClient?: string;
+  selectedEnvironment?: string;
   searchQuery?: string;
 }
 
@@ -29,7 +31,12 @@ const logLevelColors = {
   DEBUG: "text-gray-400",
 };
 
-export function LogViewer({ selectedProduct, searchQuery }: LogViewerProps) {
+export function LogViewer({ 
+  selectedProduct, 
+  selectedClient, 
+  selectedEnvironment, 
+  searchQuery 
+}: LogViewerProps) {
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [filteredLogs, setFilteredLogs] = useState<LogEntry[]>([]);
   const [searchTerm, setSearchTerm] = useState(searchQuery || "");
@@ -82,8 +89,8 @@ export function LogViewer({ selectedProduct, searchQuery }: LogViewerProps) {
   ]; // todo: remove mock functionality
 
   useEffect(() => {
-    // Simulate loading logs based on selected product
-    if (selectedProduct) {
+    // Simulate loading logs based on selected environment
+    if (selectedProduct && selectedClient && selectedEnvironment) {
       setIsRefreshing(true);
       setTimeout(() => {
         setLogs(mockLogs);
@@ -92,7 +99,7 @@ export function LogViewer({ selectedProduct, searchQuery }: LogViewerProps) {
     } else {
       setLogs([]);
     }
-  }, [selectedProduct]);
+  }, [selectedProduct, selectedClient, selectedEnvironment]);
 
   useEffect(() => {
     // Apply filters
@@ -217,10 +224,10 @@ export function LogViewer({ selectedProduct, searchQuery }: LogViewerProps) {
         </div>
 
         <ScrollArea className="flex-1 px-6" data-testid="log-entries">
-          {!selectedProduct ? (
+          {!selectedProduct || !selectedClient || !selectedEnvironment ? (
             <div className="text-center text-muted-foreground py-8">
               <Calendar className="h-12 w-12 mx-auto mb-4 opacity-50" />
-              <p className="text-sm">Select a product to view its logs</p>
+              <p className="text-sm">Select a product, client, and environment to view logs</p>
             </div>
           ) : isRefreshing ? (
             <div className="text-center text-muted-foreground py-8">

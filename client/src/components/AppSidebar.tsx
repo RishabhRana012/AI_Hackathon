@@ -1,4 +1,4 @@
-import { Bot, Calendar, Settings, Home, Activity } from "lucide-react";
+import { Bot, Calendar, Settings, Home, Activity, LogOut, User } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -9,13 +9,26 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarHeader,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
+import { Button } from "@/components/ui/button";
 import { ProductSelector, type Product } from "./ProductSelector";
+import type { UserSession } from "./UserLogin";
 
 interface AppSidebarProps {
   products: Product[];
   selectedProduct?: string;
-  onProductSelect: (productId: string) => void;
+  selectedClient?: string;
+  selectedEnvironment?: string;
+  userRole?: "admin" | "client";
+  userClientId?: string;
+  onSelectionChange: (selection: {
+    productId?: string;
+    clientId?: string;
+    environmentId?: string;
+  }) => void;
+  userSession: UserSession;
+  onLogout: () => void;
 }
 
 // Navigation items
@@ -47,7 +60,17 @@ const navigationItems = [
   },
 ];
 
-export function AppSidebar({ products, selectedProduct, onProductSelect }: AppSidebarProps) {
+export function AppSidebar({ 
+  products, 
+  selectedProduct, 
+  selectedClient,
+  selectedEnvironment,
+  userRole,
+  userClientId,
+  onSelectionChange,
+  userSession,
+  onLogout
+}: AppSidebarProps) {
   return (
     <Sidebar>
       <SidebarHeader className="p-6">
@@ -90,11 +113,42 @@ export function AppSidebar({ products, selectedProduct, onProductSelect }: AppSi
             <ProductSelector 
               products={products}
               selectedProduct={selectedProduct}
-              onProductSelect={onProductSelect}
+              selectedClient={selectedClient}
+              selectedEnvironment={selectedEnvironment}
+              userRole={userRole}
+              userClientId={userClientId}
+              onSelectionChange={onSelectionChange}
             />
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+
+      <SidebarFooter className="p-4">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2 p-2 rounded-md bg-sidebar-accent/50">
+            <User className="h-4 w-4 text-sidebar-foreground" />
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-sidebar-foreground truncate">
+                {userSession.username}
+              </p>
+              <p className="text-xs text-sidebar-foreground/70 capitalize">
+                {userSession.role} {userSession.clientName && `• ${userSession.clientName}`}
+              </p>
+            </div>
+          </div>
+          
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onLogout}
+            className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent"
+            data-testid="button-logout"
+          >
+            <LogOut className="h-4 w-4 mr-2" />
+            Logout
+          </Button>
+        </div>
+      </SidebarFooter>
     </Sidebar>
   );
 }

@@ -7,6 +7,9 @@ import { PlaybookExecutor } from "@/components/PlaybookExecutor";
 
 interface DashboardProps {
   selectedProduct?: string;
+  selectedClient?: string;
+  selectedEnvironment?: string;
+  userSession?: any;
 }
 
 // Mock playbooks data - in real app this would come from your backend
@@ -66,7 +69,12 @@ const mockPlaybooks: Playbook[] = [
   }
 ]; // todo: remove mock functionality
 
-export default function Dashboard({ selectedProduct }: DashboardProps) {
+export default function Dashboard({ 
+  selectedProduct, 
+  selectedClient, 
+  selectedEnvironment, 
+  userSession 
+}: DashboardProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeExecution, setActiveExecution] = useState();
 
@@ -81,15 +89,19 @@ export default function Dashboard({ selectedProduct }: DashboardProps) {
     // via your FastAPI backend
   };
 
-  if (!selectedProduct) {
+  if (!selectedProduct || !selectedClient || !selectedEnvironment) {
     return (
       <div className="flex-1 flex items-center justify-center">
         <div className="text-center text-muted-foreground">
           <div className="h-12 w-12 mx-auto mb-4 rounded-lg bg-muted flex items-center justify-center">
             🏢
           </div>
-          <h2 className="text-lg font-semibold mb-2">Select a Product</h2>
-          <p className="text-sm">Choose an Insurity product from the sidebar to begin analyzing its infrastructure.</p>
+          <h2 className="text-lg font-semibold mb-2">Select Environment</h2>
+          <p className="text-sm">
+            {!selectedProduct ? "Choose a product from the sidebar to begin" :
+             !selectedClient ? "Select a client to continue" :
+             "Select an environment to start analyzing logs and executing playbooks"}
+          </p>
         </div>
       </div>
     );
@@ -102,6 +114,8 @@ export default function Dashboard({ selectedProduct }: DashboardProps) {
         <div className="flex-1">
           <ChatInterface 
             selectedProduct={selectedProduct}
+            selectedClient={selectedClient}
+            selectedEnvironment={selectedEnvironment}
             onLogQuery={handleLogQuery}
           />
         </div>
@@ -109,6 +123,8 @@ export default function Dashboard({ selectedProduct }: DashboardProps) {
         <div className="flex-1">
           <LogViewer 
             selectedProduct={selectedProduct}
+            selectedClient={selectedClient}
+            selectedEnvironment={selectedEnvironment}
             searchQuery={searchQuery}
           />
         </div>

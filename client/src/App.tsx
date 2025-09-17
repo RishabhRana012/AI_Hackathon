@@ -8,78 +8,315 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AppSidebar } from "@/components/AppSidebar";
+import { UserLogin, type UserSession } from "@/components/UserLogin";
 import Dashboard from "@/pages/Dashboard";
 import NotFound from "@/pages/not-found";
 import type { Product } from "@/components/ProductSelector";
 
-// Mock products data - in real app this would come from your backend API
+// Mock products data based on actual Insurity products - in real app this would come from your backend API
 const mockProducts: Product[] = [
   {
-    id: "insurance-core",
-    name: "Insurance Core Platform",
-    description: "Core insurance processing and policy management system",
-    servers: [
-      { id: "core-app-01", name: "Core Application Server 1", type: "app", status: "online" },
-      { id: "core-web-01", name: "Core Web Server 1", type: "web", status: "online" },
-      { id: "core-db-01", name: "Core Database Server", type: "database", status: "warning" },
-      { id: "core-rsp-01", name: "Core RSP Server", type: "rsp", status: "online" }
+    id: "surepatc",
+    name: "SurePatc",
+    description: "Insurance policy patching and management system",
+    clients: [
+      {
+        id: "abc-corp",
+        name: "ABC Corporation",
+        environments: [
+          {
+            id: "surepatc-test",
+            name: "Test Environment",
+            type: "Test",
+            logPath: "/shared/logs/surepatc/abc/test/",
+            servers: [
+              { id: "surepatc-app-test-01", name: "SurePatc App Test 01", type: "app", status: "online", ipAddress: "10.0.1.10" },
+              { id: "surepatc-web-test-01", name: "SurePatc Web Test 01", type: "web", status: "online", ipAddress: "10.0.1.11" },
+              { id: "surepatc-db-test-01", name: "SurePatc DB Test 01", type: "database", status: "online", ipAddress: "10.0.1.12" }
+            ]
+          },
+          {
+            id: "surepatc-preprod",
+            name: "Pre-Production",
+            type: "PreProd",
+            logPath: "/shared/logs/surepatc/abc/preprod/",
+            servers: [
+              { id: "surepatc-app-preprod-01", name: "SurePatc App PreProd 01", type: "app", status: "warning", ipAddress: "10.0.2.10" },
+              { id: "surepatc-web-preprod-01", name: "SurePatc Web PreProd 01", type: "web", status: "online", ipAddress: "10.0.2.11" },
+              { id: "surepatc-db-preprod-01", name: "SurePatc DB PreProd 01", type: "database", status: "online", ipAddress: "10.0.2.12" }
+            ]
+          },
+          {
+            id: "surepatc-prod",
+            name: "Production",
+            type: "Prod",
+            logPath: "/shared/logs/surepatc/abc/prod/",
+            servers: [
+              { id: "surepatc-app-prod-01", name: "SurePatc App Prod 01", type: "app", status: "online", ipAddress: "10.0.3.10" },
+              { id: "surepatc-app-prod-02", name: "SurePatc App Prod 02", type: "app", status: "online", ipAddress: "10.0.3.15" },
+              { id: "surepatc-web-prod-01", name: "SurePatc Web Prod 01", type: "web", status: "online", ipAddress: "10.0.3.11" },
+              { id: "surepatc-db-prod-01", name: "SurePatc DB Prod 01", type: "database", status: "online", ipAddress: "10.0.3.12" },
+              { id: "surepatc-apppool-prod-01", name: "SurePatc App Pool 01", type: "apppool", status: "online", ipAddress: "10.0.3.13" }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
-    id: "claims-processing", 
-    name: "Claims Processing System",
-    description: "Automated claims processing and workflow management",
-    servers: [
-      { id: "claims-app-01", name: "Claims App Server 1", type: "app", status: "online" },
-      { id: "claims-app-02", name: "Claims App Server 2", type: "app", status: "error" },
-      { id: "claims-web-01", name: "Claims Web Server", type: "web", status: "online" },
-      { id: "claims-db-01", name: "Claims Database", type: "database", status: "online" }
+    id: "bin",
+    name: "BIN",
+    description: "Business Intelligence and Analytics Platform",
+    clients: [
+      {
+        id: "abc-corp",
+        name: "ABC Corporation", 
+        environments: [
+          {
+            id: "bin-test",
+            name: "Test Environment",
+            type: "Test",
+            logPath: "/shared/logs/bin/abc/test/",
+            servers: [
+              { id: "bin-app-test-01", name: "BIN App Test 01", type: "app", status: "online", ipAddress: "10.0.1.20" },
+              { id: "bin-rsp-test-01", name: "BIN RSP Test 01", type: "rsp", status: "online", ipAddress: "10.0.1.21" }
+            ]
+          },
+          {
+            id: "bin-prod",
+            name: "Production",
+            type: "Prod",
+            logPath: "/shared/logs/bin/abc/prod/",
+            servers: [
+              { id: "bin-app-prod-01", name: "BIN App Prod 01", type: "app", status: "online", ipAddress: "10.0.3.20" },
+              { id: "bin-web-prod-01", name: "BIN Web Prod 01", type: "web", status: "online", ipAddress: "10.0.3.21" },
+              { id: "bin-rsp-prod-01", name: "BIN RSP Prod 01", type: "rsp", status: "warning", ipAddress: "10.0.3.22" }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
-    id: "customer-portal",
-    name: "Customer Self-Service Portal", 
-    description: "Customer-facing portal for policy management and claims",
-    servers: [
-      { id: "portal-web-01", name: "Portal Web Server 1", type: "web", status: "maintenance" },
-      { id: "portal-web-02", name: "Portal Web Server 2", type: "web", status: "online" },
-      { id: "portal-app-01", name: "Portal Application Server", type: "app", status: "online" }
+    id: "claims",
+    name: "Claims",
+    description: "Insurance claims processing and management system",
+    clients: [
+      {
+        id: "abc-corp",
+        name: "ABC Corporation",
+        environments: [
+          {
+            id: "claims-test",
+            name: "Test Environment", 
+            type: "Test",
+            logPath: "/shared/logs/claims/abc/test/",
+            servers: [
+              { id: "claims-app-test-01", name: "Claims App Test 01", type: "app", status: "online", ipAddress: "10.0.1.30" },
+              { id: "claims-web-test-01", name: "Claims Web Test 01", type: "web", status: "online", ipAddress: "10.0.1.31" }
+            ]
+          },
+          {
+            id: "claims-preprod",
+            name: "Pre-Production",
+            type: "PreProd", 
+            logPath: "/shared/logs/claims/abc/preprod/",
+            servers: [
+              { id: "claims-app-preprod-01", name: "Claims App PreProd 01", type: "app", status: "error", ipAddress: "10.0.2.30" },
+              { id: "claims-web-preprod-01", name: "Claims Web PreProd 01", type: "web", status: "online", ipAddress: "10.0.2.31" },
+              { id: "claims-db-preprod-01", name: "Claims DB PreProd 01", type: "database", status: "online", ipAddress: "10.0.2.32" }
+            ]
+          },
+          {
+            id: "claims-prod",
+            name: "Production",
+            type: "Prod",
+            logPath: "/shared/logs/claims/abc/prod/",
+            servers: [
+              { id: "claims-app-prod-01", name: "Claims App Prod 01", type: "app", status: "online", ipAddress: "10.0.3.30" },
+              { id: "claims-app-prod-02", name: "Claims App Prod 02", type: "app", status: "online", ipAddress: "10.0.3.35" },
+              { id: "claims-web-prod-01", name: "Claims Web Prod 01", type: "web", status: "online", ipAddress: "10.0.3.31" },
+              { id: "claims-db-prod-01", name: "Claims DB Prod 01", type: "database", status: "online", ipAddress: "10.0.3.32" },
+              { id: "claims-apppool-prod-01", name: "Claims App Pool 01", type: "apppool", status: "online", ipAddress: "10.0.3.33" }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
-    id: "agent-platform",
-    name: "Agent Management Platform",
-    description: "Tools and systems for insurance agents and brokers",
-    servers: [
-      { id: "agent-app-01", name: "Agent App Server", type: "app", status: "online" },
-      { id: "agent-web-01", name: "Agent Web Server", type: "web", status: "online" },
-      { id: "agent-db-01", name: "Agent Database", type: "database", status: "online" },
-      { id: "agent-rsp-01", name: "Agent RSP Server", type: "rsp", status: "warning" }
+    id: "qlik",
+    name: "Qlik",
+    description: "Business intelligence and data visualization platform",
+    clients: [
+      {
+        id: "abc-corp",
+        name: "ABC Corporation",
+        environments: [
+          {
+            id: "qlik-prod",
+            name: "Production",
+            type: "Prod",
+            logPath: "/shared/logs/qlik/abc/prod/",
+            servers: [
+              { id: "qlik-app-prod-01", name: "Qlik Server Prod 01", type: "app", status: "online", ipAddress: "10.0.3.40" },
+              { id: "qlik-web-prod-01", name: "Qlik Web Prod 01", type: "web", status: "maintenance", ipAddress: "10.0.3.41" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "underwriting",
+    name: "Underwriting",
+    description: "Insurance underwriting and risk assessment system",
+    clients: [
+      {
+        id: "abc-corp", 
+        name: "ABC Corporation",
+        environments: [
+          {
+            id: "underwriting-test",
+            name: "Test Environment",
+            type: "Test",
+            logPath: "/shared/logs/underwriting/abc/test/",
+            servers: [
+              { id: "underwriting-app-test-01", name: "Underwriting App Test 01", type: "app", status: "online", ipAddress: "10.0.1.50" },
+              { id: "underwriting-db-test-01", name: "Underwriting DB Test 01", type: "database", status: "online", ipAddress: "10.0.1.51" }
+            ]
+          },
+          {
+            id: "underwriting-prod", 
+            name: "Production",
+            type: "Prod",
+            logPath: "/shared/logs/underwriting/abc/prod/",
+            servers: [
+              { id: "underwriting-app-prod-01", name: "Underwriting App Prod 01", type: "app", status: "online", ipAddress: "10.0.3.50" },
+              { id: "underwriting-web-prod-01", name: "Underwriting Web Prod 01", type: "web", status: "online", ipAddress: "10.0.3.51" },
+              { id: "underwriting-db-prod-01", name: "Underwriting DB Prod 01", type: "database", status: "online", ipAddress: "10.0.3.52" }
+            ]
+          }
+        ]
+      }
     ]
   }
 ]; // todo: remove mock functionality
 
-function Router({ selectedProduct }: { selectedProduct?: string }) {
+function Router({ 
+  selectedProduct, 
+  selectedClient, 
+  selectedEnvironment, 
+  userSession 
+}: { 
+  selectedProduct?: string;
+  selectedClient?: string;
+  selectedEnvironment?: string;
+  userSession?: any;
+}) {
   return (
     <Switch>
-      <Route path="/" component={() => <Dashboard selectedProduct={selectedProduct} />} />
-      <Route path="/analysis" component={() => <Dashboard selectedProduct={selectedProduct} />} />
-      <Route path="/logs" component={() => <Dashboard selectedProduct={selectedProduct} />} />
-      <Route path="/playbooks" component={() => <Dashboard selectedProduct={selectedProduct} />} />
-      <Route path="/monitoring" component={() => <Dashboard selectedProduct={selectedProduct} />} />
+      <Route path="/" component={() => 
+        <Dashboard 
+          selectedProduct={selectedProduct}
+          selectedClient={selectedClient}
+          selectedEnvironment={selectedEnvironment}
+          userSession={userSession}
+        />
+      } />
+      <Route path="/analysis" component={() => 
+        <Dashboard 
+          selectedProduct={selectedProduct}
+          selectedClient={selectedClient}
+          selectedEnvironment={selectedEnvironment}
+          userSession={userSession}
+        />
+      } />
+      <Route path="/logs" component={() => 
+        <Dashboard 
+          selectedProduct={selectedProduct}
+          selectedClient={selectedClient}
+          selectedEnvironment={selectedEnvironment}
+          userSession={userSession}
+        />
+      } />
+      <Route path="/playbooks" component={() => 
+        <Dashboard 
+          selectedProduct={selectedProduct}
+          selectedClient={selectedClient}
+          selectedEnvironment={selectedEnvironment}
+          userSession={userSession}
+        />
+      } />
+      <Route path="/monitoring" component={() => 
+        <Dashboard 
+          selectedProduct={selectedProduct}
+          selectedClient={selectedClient}
+          selectedEnvironment={selectedEnvironment}
+          userSession={userSession}
+        />
+      } />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
 function App() {
+  const [userSession, setUserSession] = useState<UserSession>();
   const [selectedProduct, setSelectedProduct] = useState<string>();
+  const [selectedClient, setSelectedClient] = useState<string>();
+  const [selectedEnvironment, setSelectedEnvironment] = useState<string>();
   
   // Custom sidebar width for the DevOps dashboard
   const style = {
     "--sidebar-width": "22rem",       // 352px for better product display
     "--sidebar-width-icon": "4rem",   // default icon width
   };
+
+  const handleSelectionChange = (selection: {
+    productId?: string;
+    clientId?: string;
+    environmentId?: string;
+  }) => {
+    setSelectedProduct(selection.productId);
+    setSelectedClient(selection.clientId);
+    setSelectedEnvironment(selection.environmentId);
+  };
+
+  const handleLogout = () => {
+    setUserSession(undefined);
+    setSelectedProduct(undefined);
+    setSelectedClient(undefined);
+    setSelectedEnvironment(undefined);
+  };
+
+  const getCurrentContext = () => {
+    if (!selectedProduct) return "Select a product to begin";
+    
+    const product = mockProducts.find(p => p.id === selectedProduct);
+    const client = selectedClient ? product?.clients.find(c => c.id === selectedClient) : undefined;
+    const environment = selectedEnvironment && client ? 
+      client.environments.find(e => e.id === selectedEnvironment) : undefined;
+    
+    let context = product?.name || "Unknown Product";
+    if (client) context += ` • ${client.name}`;
+    if (environment) context += ` • ${environment.name} (${environment.type})`;
+    
+    return context;
+  };
+
+  if (!userSession) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <ThemeProvider defaultTheme="dark">
+            <UserLogin onLogin={setUserSession} />
+            <Toaster />
+          </ThemeProvider>
+        </TooltipProvider>
+      </QueryClientProvider>
+    );
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -90,7 +327,13 @@ function App() {
               <AppSidebar 
                 products={mockProducts}
                 selectedProduct={selectedProduct}
-                onProductSelect={setSelectedProduct}
+                selectedClient={selectedClient}
+                selectedEnvironment={selectedEnvironment}
+                userRole={userSession.role}
+                userClientId={userSession.clientId}
+                onSelectionChange={handleSelectionChange}
+                userSession={userSession}
+                onLogout={handleLogout}
               />
               <div className="flex flex-col flex-1 min-w-0">
                 <header className="flex items-center justify-between p-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -99,14 +342,25 @@ function App() {
                     <div>
                       <h1 className="font-semibold text-lg">DevOps AI Dashboard</h1>
                       <p className="text-xs text-muted-foreground">
-                        {selectedProduct ? `Managing: ${mockProducts.find(p => p.id === selectedProduct)?.name}` : "Select a product to begin"}
+                        {getCurrentContext()}
                       </p>
                     </div>
                   </div>
-                  <ThemeToggle />
+                  <div className="flex items-center gap-2">
+                    <div className="text-right">
+                      <p className="text-xs text-muted-foreground">{userSession.username}</p>
+                      <p className="text-xs text-muted-foreground capitalize">{userSession.role}</p>
+                    </div>
+                    <ThemeToggle />
+                  </div>
                 </header>
                 <main className="flex-1 overflow-hidden">
-                  <Router selectedProduct={selectedProduct} />
+                  <Router 
+                    selectedProduct={selectedProduct}
+                    selectedClient={selectedClient}
+                    selectedEnvironment={selectedEnvironment}
+                    userSession={userSession}
+                  />
                 </main>
               </div>
             </div>

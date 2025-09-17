@@ -16,10 +16,17 @@ interface ChatMessage {
 
 interface ChatInterfaceProps {
   selectedProduct?: string;
+  selectedClient?: string;
+  selectedEnvironment?: string;
   onLogQuery: (query: string, productId?: string) => void;
 }
 
-export function ChatInterface({ selectedProduct, onLogQuery }: ChatInterfaceProps) {
+export function ChatInterface({ 
+  selectedProduct, 
+  selectedClient, 
+  selectedEnvironment, 
+  onLogQuery 
+}: ChatInterfaceProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -80,9 +87,9 @@ export function ChatInterface({ selectedProduct, onLogQuery }: ChatInterfaceProp
           <Bot className="h-5 w-5" />
           AI Log Analysis
         </CardTitle>
-        {selectedProduct && (
+        {selectedProduct && selectedClient && selectedEnvironment && (
           <Badge variant="outline" className="w-fit">
-            Analyzing: {selectedProduct}
+            Analyzing: {selectedProduct} • {selectedClient} • {selectedEnvironment}
           </Badge>
         )}
       </CardHeader>
@@ -98,9 +105,9 @@ export function ChatInterface({ selectedProduct, onLogQuery }: ChatInterfaceProp
               <div className="text-center text-muted-foreground py-8">
                 <Bot className="h-12 w-12 mx-auto mb-4 opacity-50" />
                 <p className="text-sm">
-                  {selectedProduct 
+                  {selectedProduct && selectedClient && selectedEnvironment 
                     ? "Ask me anything about your server logs and infrastructure issues."
-                    : "Select a product to start analyzing its logs with AI assistance."
+                    : "Select a product, client, and environment to start analyzing logs with AI assistance."
                   }
                 </p>
               </div>
@@ -172,16 +179,16 @@ export function ChatInterface({ selectedProduct, onLogQuery }: ChatInterfaceProp
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyPress={handleKeyPress}
-              placeholder={selectedProduct 
+              placeholder={selectedProduct && selectedClient && selectedEnvironment 
                 ? "Ask about errors, performance issues, or server status..."
-                : "Select a product first..."
+                : "Select product, client, and environment first..."
               }
-              disabled={!selectedProduct || isLoading}
+              disabled={!selectedProduct || !selectedClient || !selectedEnvironment || isLoading}
               data-testid="input-chat-message"
             />
             <Button
               onClick={handleSendMessage}
-              disabled={!selectedProduct || !inputValue.trim() || isLoading}
+              disabled={!selectedProduct || !selectedClient || !selectedEnvironment || !inputValue.trim() || isLoading}
               size="icon"
               data-testid="button-send-message"
             >
