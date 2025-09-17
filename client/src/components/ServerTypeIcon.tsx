@@ -1,7 +1,7 @@
 import { Database, Globe, Server, Cpu } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type ServerType = "app" | "web" | "database" | "rsp";
+type ServerType = "app" | "web" | "database" | "rsp" | "apppool";
 
 interface ServerTypeIconProps {
   type: ServerType;
@@ -29,6 +29,11 @@ const serverTypeConfig = {
     icon: Server,
     color: "text-orange-400",
     label: "RSP Server"
+  },
+  apppool: {
+    icon: Cpu,
+    color: "text-cyan-400",
+    label: "Application Pool"
   },
 };
 
