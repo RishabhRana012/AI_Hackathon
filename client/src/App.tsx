@@ -9,6 +9,10 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AppSidebar } from "@/components/AppSidebar";
 import { UserLogin, type UserSession } from "@/components/UserLogin";
+import { LayoutSwitcher } from "@/components/LayoutSwitcher";
+import { TopNavLayout } from "@/components/layouts/TopNavLayout";
+import { CentralHubLayout } from "@/components/layouts/CentralHubLayout";
+import { SplitLayout } from "@/components/layouts/SplitLayout";
 import Dashboard from "@/pages/Dashboard";
 import NotFound from "@/pages/not-found";
 import type { Product } from "@/components/ProductSelector";
@@ -207,12 +211,16 @@ function Router({
   selectedProduct, 
   selectedClient, 
   selectedEnvironment, 
-  userSession 
+  userSession,
+  currentLayout,
+  onLayoutChange
 }: { 
   selectedProduct?: string;
   selectedClient?: string;
   selectedEnvironment?: string;
   userSession?: any;
+  currentLayout?: string;
+  onLayoutChange?: (layout: string) => void;
 }) {
   return (
     <Switch>
@@ -224,7 +232,7 @@ function Router({
           userSession={userSession}
         />
       } />
-      <Route path="/analysis" component={() => 
+      <Route path="/ai-analysis" component={() => 
         <Dashboard 
           selectedProduct={selectedProduct}
           selectedClient={selectedClient}
@@ -256,6 +264,12 @@ function Router({
           userSession={userSession}
         />
       } />
+      <Route path="/layouts" component={() => 
+        <LayoutSwitcher 
+          currentLayout={currentLayout || "sidebar"}
+          onLayoutChange={onLayoutChange || (() => {})}
+        />
+      } />
       <Route component={NotFound} />
     </Switch>
   );
@@ -263,10 +277,13 @@ function Router({
 
 function App() {
   const [userSession, setUserSession] = useState<UserSession>();
+  const [currentLayout, setCurrentLayout] = useState<string>("sidebar");
 
-  // Load user session from sessionStorage on app start
+  // Load user session and layout from sessionStorage on app start
   useEffect(() => {
     const savedSession = sessionStorage.getItem('userSession');
+    const savedLayout = sessionStorage.getItem('currentLayout');
+    
     if (savedSession) {
       try {
         const parsedSession = JSON.parse(savedSession);
@@ -275,6 +292,10 @@ function App() {
         console.error('Failed to parse saved session:', error);
         sessionStorage.removeItem('userSession');
       }
+    }
+    
+    if (savedLayout) {
+      setCurrentLayout(savedLayout);
     }
   }, []);
 
@@ -286,6 +307,11 @@ function App() {
       sessionStorage.removeItem('userSession');
     }
   }, [userSession]);
+
+  // Save layout preference to sessionStorage
+  useEffect(() => {
+    sessionStorage.setItem('currentLayout', currentLayout);
+  }, [currentLayout]);
   const [selectedProduct, setSelectedProduct] = useState<string>();
   const [selectedClient, setSelectedClient] = useState<string>();
   const [selectedEnvironment, setSelectedEnvironment] = useState<string>();
@@ -384,10 +410,41 @@ function App() {
     );
   }
 
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <ThemeProvider defaultTheme="dark">
+  const renderLayout = () => {
+    const routerComponent = (
+      <Router 
+        selectedProduct={selectedProduct}
+        selectedClient={selectedClient}
+        selectedEnvironment={selectedEnvironment}
+        userSession={userSession}
+        currentLayout={currentLayout}
+        onLayoutChange={setCurrentLayout}
+      />
+    );
+
+    const layoutProps = {
+      products: mockProducts,
+      selectedProduct,
+      selectedClient,
+      selectedEnvironment,
+      userSession,
+      userRole: userSession.role,
+      userClientId: userSession.clientId,
+      onSelectionChange: handleSelectionChange,
+      onLogout: handleLogout,
+      children: routerComponent
+    };
+
+    switch (currentLayout) {
+      case "topnav":
+        return <TopNavLayout {...layoutProps} />;
+      case "central":
+        return <CentralHubLayout {...layoutProps} />;
+      case "split":
+        return <SplitLayout {...layoutProps} />;
+      case "sidebar":
+      default:
+        return (
           <SidebarProvider style={style as React.CSSProperties}>
             <div className="flex h-screen w-full">
               <AppSidebar 
@@ -421,16 +478,20 @@ function App() {
                   </div>
                 </header>
                 <main className="flex-1 overflow-hidden">
-                  <Router 
-                    selectedProduct={selectedProduct}
-                    selectedClient={selectedClient}
-                    selectedEnvironment={selectedEnvironment}
-                    userSession={userSession}
-                  />
+                  {routerComponent}
                 </main>
               </div>
             </div>
           </SidebarProvider>
+        );
+    }
+  };
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <ThemeProvider defaultTheme="dark">
+          {renderLayout()}
           <Toaster />
         </ThemeProvider>
       </TooltipProvider>

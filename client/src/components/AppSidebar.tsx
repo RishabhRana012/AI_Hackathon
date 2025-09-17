@@ -1,4 +1,4 @@
-import { Bot, Calendar, Settings, Home, Activity, LogOut, User } from "lucide-react";
+import { Bot, Calendar, Settings, Home, Activity, LogOut, User, LayoutGrid } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -40,7 +40,7 @@ const navigationItems = [
   },
   {
     title: "AI Analysis", 
-    url: "/analysis",
+    url: "/ai-analysis",
     icon: Bot,
   },
   {
@@ -57,6 +57,11 @@ const navigationItems = [
     title: "Monitoring",
     url: "/monitoring",
     icon: Activity,
+  },
+  {
+    title: "Layouts",
+    url: "/layouts",
+    icon: LayoutGrid,
   },
 ];
 
