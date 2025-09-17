@@ -4,6 +4,7 @@ import { ChatInterface } from "@/components/ChatInterface";
 import { LogViewer } from "@/components/LogViewer";
 import { PlaybookDashboard, type Playbook } from "@/components/PlaybookDashboard";
 import { PlaybookExecutor } from "@/components/PlaybookExecutor";
+import { PlaybookCreator } from "@/components/PlaybookCreator";
 
 interface DashboardProps {
   selectedProduct?: string;
@@ -146,6 +147,12 @@ export default function Dashboard({
     // via your FastAPI backend
   };
 
+  const handleSavePlaybook = (playbook: any) => {
+    console.log(`Saving new AI-generated playbook: ${playbook.name}`);
+    // In real app, this would save the playbook to your backend
+    // and refresh the playbook list
+  };
+
   if (!selectedProduct || !selectedClient || !selectedEnvironment) {
     return (
       <div className="flex-1 flex items-center justify-center">
@@ -189,18 +196,40 @@ export default function Dashboard({
 
       {/* Right Panel - Playbooks & Execution */}
       <div className="w-96 flex flex-col gap-6">
-        <div className="flex-1">
-          <PlaybookDashboard 
-            playbooks={mockPlaybooks}
-            onExecutePlaybook={handleExecutePlaybook}
-          />
-        </div>
-        
-        <div className="h-80">
-          <PlaybookExecutor 
-            execution={activeExecution}
-          />
-        </div>
+        <Tabs defaultValue="existing" className="flex-1 flex flex-col">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="existing" data-testid="tab-existing-playbooks">
+              Existing Playbooks
+            </TabsTrigger>
+            <TabsTrigger value="create" data-testid="tab-create-playbook">
+              Create with AI
+            </TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="existing" className="flex-1 flex flex-col gap-6 mt-4">
+            <div className="flex-1">
+              <PlaybookDashboard 
+                playbooks={mockPlaybooks}
+                onExecutePlaybook={handleExecutePlaybook}
+              />
+            </div>
+            
+            <div className="h-80">
+              <PlaybookExecutor 
+                execution={activeExecution}
+              />
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="create" className="flex-1 mt-4">
+            <PlaybookCreator
+              selectedProduct={selectedProduct}
+              selectedClient={selectedClient}
+              selectedEnvironment={selectedEnvironment}
+              onSavePlaybook={handleSavePlaybook}
+            />
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
