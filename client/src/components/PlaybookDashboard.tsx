@@ -11,7 +11,7 @@ export interface Playbook {
   id: string;
   name: string;
   description: string;
-  category: "database" | "networking" | "application" | "system";
+  category: "database" | "networking" | "application" | "system" | "monitoring" | "performance";
   difficulty: "low" | "medium" | "high";
   estimatedTime: string;
   lastRun?: Date;
@@ -29,6 +29,8 @@ const categoryConfig = {
   networking: { icon: "🌐", color: "bg-blue-500/10 text-blue-600" },
   application: { icon: "⚙️", color: "bg-green-500/10 text-green-600" },
   system: { icon: "🖥️", color: "bg-orange-500/10 text-orange-600" },
+  monitoring: { icon: "📊", color: "bg-cyan-500/10 text-cyan-600" },
+  performance: { icon: "⚡", color: "bg-yellow-500/10 text-yellow-600" },
 };
 
 const difficultyConfig = {
@@ -81,12 +83,13 @@ export function PlaybookDashboard({ playbooks, onExecutePlaybook }: PlaybookDash
           </div>
 
           <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="w-full">
-            <TabsList className="grid w-full grid-cols-5">
+            <TabsList className="grid w-full grid-cols-6">
               <TabsTrigger value="all">All ({playbooks.length})</TabsTrigger>
-              <TabsTrigger value="database">Database</TabsTrigger>
-              <TabsTrigger value="networking">Network</TabsTrigger>
               <TabsTrigger value="application">App</TabsTrigger>
               <TabsTrigger value="system">System</TabsTrigger>
+              <TabsTrigger value="database">Database</TabsTrigger>
+              <TabsTrigger value="monitoring">Monitor</TabsTrigger>
+              <TabsTrigger value="performance">Perf</TabsTrigger>
             </TabsList>
           </Tabs>
         </div>

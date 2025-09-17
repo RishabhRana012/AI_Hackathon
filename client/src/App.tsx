@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -263,9 +263,68 @@ function Router({
 
 function App() {
   const [userSession, setUserSession] = useState<UserSession>();
+
+  // Load user session from sessionStorage on app start
+  useEffect(() => {
+    const savedSession = sessionStorage.getItem('userSession');
+    if (savedSession) {
+      try {
+        const parsedSession = JSON.parse(savedSession);
+        setUserSession(parsedSession);
+      } catch (error) {
+        console.error('Failed to parse saved session:', error);
+        sessionStorage.removeItem('userSession');
+      }
+    }
+  }, []);
+
+  // Save user session to sessionStorage whenever it changes
+  useEffect(() => {
+    if (userSession) {
+      sessionStorage.setItem('userSession', JSON.stringify(userSession));
+    } else {
+      sessionStorage.removeItem('userSession');
+    }
+  }, [userSession]);
   const [selectedProduct, setSelectedProduct] = useState<string>();
   const [selectedClient, setSelectedClient] = useState<string>();
   const [selectedEnvironment, setSelectedEnvironment] = useState<string>();
+
+  // Load selections from sessionStorage on app start
+  useEffect(() => {
+    const savedProduct = sessionStorage.getItem('selectedProduct');
+    const savedClient = sessionStorage.getItem('selectedClient');
+    const savedEnvironment = sessionStorage.getItem('selectedEnvironment');
+    
+    if (savedProduct) setSelectedProduct(savedProduct);
+    if (savedClient) setSelectedClient(savedClient);
+    if (savedEnvironment) setSelectedEnvironment(savedEnvironment);
+  }, []);
+
+  // Save selections to sessionStorage whenever they change
+  useEffect(() => {
+    if (selectedProduct) {
+      sessionStorage.setItem('selectedProduct', selectedProduct);
+    } else {
+      sessionStorage.removeItem('selectedProduct');
+    }
+  }, [selectedProduct]);
+
+  useEffect(() => {
+    if (selectedClient) {
+      sessionStorage.setItem('selectedClient', selectedClient);
+    } else {
+      sessionStorage.removeItem('selectedClient');
+    }
+  }, [selectedClient]);
+
+  useEffect(() => {
+    if (selectedEnvironment) {
+      sessionStorage.setItem('selectedEnvironment', selectedEnvironment);
+    } else {
+      sessionStorage.removeItem('selectedEnvironment');
+    }
+  }, [selectedEnvironment]);
   
   // Custom sidebar width for the DevOps dashboard
   const style = {
@@ -284,6 +343,13 @@ function App() {
   };
 
   const handleLogout = () => {
+    // Clear session storage
+    sessionStorage.removeItem('userSession');
+    sessionStorage.removeItem('selectedProduct');
+    sessionStorage.removeItem('selectedClient');
+    sessionStorage.removeItem('selectedEnvironment');
+    
+    // Clear state
     setUserSession(undefined);
     setSelectedProduct(undefined);
     setSelectedClient(undefined);
