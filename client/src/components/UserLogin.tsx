@@ -5,7 +5,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import insurifyLogo from "@assets/image_1758185586895.png";
 import backgroundImage from "@assets/stock_images/blurred_office_envir_3d8908dc.jpg";
 
 export interface UserSession {
@@ -92,11 +91,11 @@ export function UserLogin({ onLogin }: UserLoginProps) {
       <Card className="w-full max-w-md bg-black/80 backdrop-blur-sm shadow-2xl border-gray-700 relative z-10">
         <CardHeader className="text-center">
           <div className="mx-auto mb-6">
-            <img 
-              src={insurifyLogo} 
-              alt="Insurity" 
-              className="h-12 mx-auto mb-4"
-            />
+            <div className="text-center">
+              <h1 className="text-4xl font-bold text-white tracking-wide" style={{ fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif', letterSpacing: '0.5px' }}>
+                insurity
+              </h1>
+            </div>
           </div>
           <CardTitle className="text-2xl text-white mb-2">OpsIntelligence Platform</CardTitle>
           <p className="text-gray-300">Insurity Infrastructure Management</p>

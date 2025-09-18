@@ -1,4 +1,4 @@
-import { Calendar, Settings, Home, Activity, User, LayoutGrid } from "lucide-react";
+import { Calendar, Settings, Home, Activity, LayoutGrid } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -9,11 +9,9 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarHeader,
-  SidebarFooter,
 } from "@/components/ui/sidebar";
 import { ProductSelector, type Product } from "./ProductSelector";
 import type { UserSession } from "./UserLogin";
-import insurifyLogo from "@assets/image_1758185586895.png";
 
 interface AppSidebarProps {
   products: Product[];
@@ -79,11 +77,9 @@ export function AppSidebar({
       <SidebarHeader className="p-6">
         <div className="flex items-center gap-3">
           <div className="flex flex-col items-start">
-            <img 
-              src={insurifyLogo} 
-              alt="Insurity" 
-              className="h-8 mb-2"
-            />
+            <h1 className="text-2xl font-bold text-sidebar-foreground tracking-wide mb-1" style={{ fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif', letterSpacing: '0.5px' }}>
+              insurity
+            </h1>
             <h2 className="text-sm font-semibold text-sidebar-foreground">OpsIntelligence Platform</h2>
           </div>
         </div>
@@ -126,20 +122,6 @@ export function AppSidebar({
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-
-      <SidebarFooter className="p-4">
-        <div className="flex items-center gap-2 p-2 rounded-md bg-sidebar-accent/50">
-          <User className="h-4 w-4 text-sidebar-foreground" />
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-sidebar-foreground truncate">
-              {userSession.username}
-            </p>
-            <p className="text-xs text-sidebar-foreground/70 capitalize">
-              {userSession.role} {userSession.clientName && `• ${userSession.clientName}`}
-            </p>
-          </div>
-        </div>
-      </SidebarFooter>
     </Sidebar>
   );
 }
