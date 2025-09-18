@@ -44,7 +44,7 @@ const navigationItems = [
     icon: Bot,
   },
   {
-    title: "Log Viewer",
+    title: "AI Logs Viewer",
     url: "/logs",
     icon: Calendar,
   },
@@ -54,13 +54,13 @@ const navigationItems = [
     icon: Settings,
   },
   {
-    title: "Monitoring",
+    title: "Infra Layout",
     url: "/monitoring",
     icon: Activity,
   },
   {
-    title: "Layouts",
-    url: "/layouts",
+    title: "Products",
+    url: "/products",
     icon: LayoutGrid,
   },
 ];
@@ -84,8 +84,8 @@ export function AppSidebar({
             <Bot className="h-4 w-4 text-primary-foreground" />
           </div>
           <div>
-            <h2 className="font-semibold text-sidebar-foreground">DevOps AI</h2>
-            <p className="text-xs text-sidebar-foreground/70">Insurity Infrastructure</p>
+            <h2 className="font-semibold text-sidebar-foreground">OpsIntelligence</h2>
+            <p className="text-xs text-sidebar-foreground/70">Platform</p>
           </div>
         </div>
       </SidebarHeader>

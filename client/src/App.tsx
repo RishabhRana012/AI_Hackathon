@@ -14,6 +14,8 @@ import { TopNavLayout } from "@/components/layouts/TopNavLayout";
 import { CentralHubLayout } from "@/components/layouts/CentralHubLayout";
 import { SplitLayout } from "@/components/layouts/SplitLayout";
 import Dashboard from "@/pages/Dashboard";
+import ProductOverview from "@/pages/ProductOverview";
+import Products from "@/pages/Products";
 import NotFound from "@/pages/not-found";
 import type { Product } from "@/components/ProductSelector";
 
@@ -213,7 +215,8 @@ function Router({
   selectedEnvironment, 
   userSession,
   currentLayout,
-  onLayoutChange
+  onLayoutChange,
+  onSelectionChange
 }: { 
   selectedProduct?: string;
   selectedClient?: string;
@@ -221,10 +224,35 @@ function Router({
   userSession?: any;
   currentLayout?: string;
   onLayoutChange?: (layout: string) => void;
+  onSelectionChange: (selection: { productId?: string; clientId?: string; environmentId?: string }) => void;
 }) {
   return (
     <Switch>
       <Route path="/" component={() => 
+        userSession?.role === "admin" ? (
+          <ProductOverview 
+            products={mockProducts}
+            onProductSelect={(productId) => {
+              const product = mockProducts.find(p => p.id === productId);
+              if (product && product.clients.length > 0) {
+                onSelectionChange({
+                  productId,
+                  clientId: product.clients[0].id,
+                  environmentId: product.clients[0].environments[0]?.id
+                });
+              }
+            }}
+          />
+        ) : (
+          <Dashboard 
+            selectedProduct={selectedProduct}
+            selectedClient={selectedClient}
+            selectedEnvironment={selectedEnvironment}
+            userSession={userSession}
+          />
+        )
+      } />
+      <Route path="/dashboard" component={() => 
         <Dashboard 
           selectedProduct={selectedProduct}
           selectedClient={selectedClient}
@@ -262,6 +290,13 @@ function Router({
           selectedClient={selectedClient}
           selectedEnvironment={selectedEnvironment}
           userSession={userSession}
+        />
+      } />
+      <Route path="/products" component={() => 
+        <Products 
+          products={mockProducts}
+          userRole={userSession?.role}
+          userClientId={userSession?.clientId}
         />
       } />
       <Route path="/layouts" component={() => 
@@ -419,6 +454,7 @@ function App() {
         userSession={userSession}
         currentLayout={currentLayout}
         onLayoutChange={setCurrentLayout}
+        onSelectionChange={handleSelectionChange}
       />
     );
 
