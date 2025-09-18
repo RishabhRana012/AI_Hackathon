@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/sidebar";
 import { ProductSelector, type Product } from "./ProductSelector";
 import type { UserSession } from "./UserLogin";
+import insurifyLogo from "@assets/image_1758185586895.png";
 
 interface AppSidebarProps {
   products: Product[];
@@ -77,10 +78,12 @@ export function AppSidebar({
     <Sidebar>
       <SidebarHeader className="p-6">
         <div className="flex items-center gap-3">
-          <div>
-            <h1 className="text-2xl font-bold text-sidebar-foreground" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
-              insurity
-            </h1>
+          <div className="flex flex-col items-start">
+            <img 
+              src={insurifyLogo} 
+              alt="Insurity" 
+              className="h-8 mb-2"
+            />
             <h2 className="text-sm font-semibold text-sidebar-foreground">OpsIntelligence Platform</h2>
           </div>
         </div>

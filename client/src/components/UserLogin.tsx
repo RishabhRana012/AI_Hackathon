@@ -5,7 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import bannerImage from "@assets/stock_images/professional_insuran_3beb0cc5.jpg";
+import insurifyLogo from "@assets/image_1758185586895.png";
+import backgroundImage from "@assets/stock_images/blurred_office_envir_3d8908dc.jpg";
 
 export interface UserSession {
   id: string;
@@ -76,27 +77,40 @@ export function UserLogin({ onLogin }: UserLoginProps) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50">
-      <Card className="w-full max-w-md bg-white shadow-lg border">
+    <div 
+      className="min-h-screen flex items-center justify-center p-4 relative"
+      style={{
+        backgroundImage: `url(${backgroundImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Dark overlay for better contrast */}
+      <div className="absolute inset-0 bg-black/60"></div>
+      
+      <Card className="w-full max-w-md bg-black/80 backdrop-blur-sm shadow-2xl border-gray-700 relative z-10">
         <CardHeader className="text-center">
           <div className="mx-auto mb-6">
-            <h1 className="text-4xl font-bold text-black mb-4" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
-              insurity
-            </h1>
+            <img 
+              src={insurifyLogo} 
+              alt="Insurity" 
+              className="h-12 mx-auto mb-4"
+            />
           </div>
-          <CardTitle className="text-2xl text-gray-900 mb-2">OpsIntelligence Platform</CardTitle>
-          <p className="text-gray-600">Insurity Infrastructure Management</p>
+          <CardTitle className="text-2xl text-white mb-2">OpsIntelligence Platform</CardTitle>
+          <p className="text-gray-300">Insurity Infrastructure Management</p>
         </CardHeader>
 
         <CardContent className="space-y-4">
           {error && (
-            <Alert variant="destructive">
+            <Alert variant="destructive" className="bg-red-900/50 border-red-700 text-red-200">
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="username">Username</Label>
+            <Label htmlFor="username" className="text-white">Username</Label>
             <Input
               id="username"
               type="text"
@@ -106,11 +120,12 @@ export function UserLogin({ onLogin }: UserLoginProps) {
               onKeyPress={handleKeyPress}
               disabled={isLoading}
               data-testid="input-username"
+              className="bg-gray-800/80 border-gray-600 text-white placeholder:text-gray-400 focus:border-blue-400"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password" className="text-white">Password</Label>
             <Input
               id="password"
               type="password"
@@ -120,6 +135,7 @@ export function UserLogin({ onLogin }: UserLoginProps) {
               onKeyPress={handleKeyPress}
               disabled={isLoading}
               data-testid="input-password"
+              className="bg-gray-800/80 border-gray-600 text-white placeholder:text-gray-400 focus:border-blue-400"
             />
           </div>
 
@@ -127,7 +143,7 @@ export function UserLogin({ onLogin }: UserLoginProps) {
           <Button
             onClick={handleLogin}
             disabled={isLoading}
-            className="w-full bg-blue-500 hover:bg-blue-600 text-white"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold"
             data-testid="button-login"
           >
             {isLoading ? (
@@ -143,13 +159,13 @@ export function UserLogin({ onLogin }: UserLoginProps) {
             )}
           </Button>
 
-          <div className="text-center text-sm text-muted-foreground">
-            <p className="mb-2">Demo Credentials:</p>
+          <div className="text-center text-sm text-gray-300">
+            <p className="mb-2 text-white">Demo Credentials:</p>
             <div className="space-y-1 text-xs">
-              <p><strong>Admin:</strong> admin / admin123</p>
-              <p><strong>Client:</strong> client / client123</p>
-              <p><strong>XYZ Client:</strong> xyz-user / xyz123</p>
-              <p><strong>Global Client:</strong> global-user / global123</p>
+              <p><strong className="text-white">Admin:</strong> admin / admin123</p>
+              <p><strong className="text-white">Client:</strong> client / client123</p>
+              <p><strong className="text-white">XYZ Client:</strong> xyz-user / xyz123</p>
+              <p><strong className="text-white">Global Client:</strong> global-user / global123</p>
             </div>
           </div>
         </CardContent>
