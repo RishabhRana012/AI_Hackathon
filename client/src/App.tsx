@@ -20,6 +20,7 @@ import AIAnalysis from "@/pages/AIAnalysis";
 import AILogsViewer from "@/pages/AILogsViewer";
 import Playbooks from "@/pages/Playbooks";
 import InfraLayout from "@/pages/InfraLayout";
+import ProductInfrastructure from "@/pages/ProductInfrastructure";
 import ProductOverview from "@/pages/ProductOverview";
 import Products from "@/pages/Products";
 import NotFound from "@/pages/not-found";
@@ -348,6 +349,14 @@ function Router({
           selectedClient={selectedClient}
           selectedEnvironment={selectedEnvironment}
           userSession={userSession}
+        />
+      } />
+      <Route path="/infrastructure" component={() => 
+        <ProductInfrastructure 
+          selectedProduct={selectedProduct}
+          userSession={userSession}
+          products={mockProducts}
+          onSelectionChange={onSelectionChange}
         />
       } />
       <Route path="/products" component={() => 

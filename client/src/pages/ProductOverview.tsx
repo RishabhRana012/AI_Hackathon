@@ -2,6 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Server, Users, Activity } from "lucide-react";
+import { useLocation } from "wouter";
 import type { Product } from "@/components/ProductSelector";
 
 interface ProductOverviewProps {
@@ -14,6 +15,7 @@ interface ProductOverviewProps {
 
 
 export default function ProductOverview({ products, onProductSelect, userRole, userClientName, userClientId }: ProductOverviewProps) {
+  const [, setLocation] = useLocation();
   const getStatusColor = (status: string) => {
     switch (status) {
       case "healthy": return "bg-green-500/10 text-green-600 border-green-500/20";
@@ -116,7 +118,9 @@ export default function ProductOverview({ products, onProductSelect, userRole, u
                   data-testid={`button-manage-${product.id}`}
                   onClick={(e) => {
                     e.stopPropagation();
+                    // Navigate to infrastructure page for this product
                     onProductSelect(product.id);
+                    setLocation('/infrastructure');
                   }}
                 >
                   Manage Infrastructure
