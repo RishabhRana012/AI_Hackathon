@@ -43,26 +43,37 @@ export function LogViewer({
   const [selectedLevel, setSelectedLevel] = useState<string>("all");
   const [selectedService, setSelectedService] = useState<string>("all");
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const fetchLogs = async () => {
     if (!selectedProduct || !selectedClient || !selectedEnvironment) {
       setLogs([]);
+      setError(null);
       return;
     }
 
     setIsRefreshing(true);
+    setError(null);
     try {
       const response = await fetch(`/api/logs/${selectedProduct}/${selectedClient}/${selectedEnvironment}`);
       const data = await response.json();
       
-      if (data.logs) {
+      if (!response.ok) {
+        setError(`Failed to fetch logs: ${data.error || response.statusText}`);
+        setLogs([]);
+        return;
+      }
+      
+      if (data.logs && data.logs.length > 0) {
         setLogs(data.logs);
+        setError(null);
       } else {
-        console.warn("No logs found:", data.error);
+        setError(data.error || "No logs found for this environment");
         setLogs([]);
       }
     } catch (error) {
-      console.error("Error fetching logs:", error);
+      const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
+      setError(`Error fetching logs: ${errorMessage}`);
       setLogs([]);
     } finally {
       setIsRefreshing(false);
@@ -197,6 +208,14 @@ export function LogViewer({
             <div className="text-center text-muted-foreground py-8">
               <Calendar className="h-12 w-12 mx-auto mb-4 opacity-50" />
               <p className="text-sm">Select a product, client, and environment to view logs</p>
+            </div>
+          ) : error ? (
+            <div className="text-center text-red-400 py-8">
+              <div className="h-12 w-12 mx-auto mb-4 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center">
+                <span className="text-red-600 dark:text-red-300">⚠</span>
+              </div>
+              <p className="text-sm font-medium">Error loading logs</p>
+              <p className="text-xs text-muted-foreground mt-1">{error}</p>
             </div>
           ) : isRefreshing ? (
             <div className="text-center text-muted-foreground py-8">

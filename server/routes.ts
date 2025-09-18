@@ -3,6 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import fs from "fs/promises";
 import path from "path";
+import { createReadStream } from "fs";
+import { createInterface } from "readline";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // put application routes here
@@ -45,15 +47,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       for (const file of logFiles) {
         const filePath = path.join(logPath, file);
-        const content = await fs.readFile(filePath, 'utf8');
-        const parsedLogs = parseLogFile(content, file);
-        allLogs.push(...parsedLogs);
+        try {
+          // Use efficient tail reading for large files
+          const lastLines = await readLastLines(filePath, 2000); // Read last 2000 lines per file
+          const parsedLogs = parseLogFile(lastLines, file);
+          allLogs.push(...parsedLogs);
+        } catch (fileError) {
+          console.error(`Error reading file ${file}:`, fileError);
+          // Continue processing other files
+        }
       }
       
       // Sort logs by timestamp (most recent first)
       allLogs.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
       
-      res.json({ logs: allLogs.slice(0, 1000) }); // Limit to 1000 most recent logs
+      res.json({ logs: allLogs.slice(0, 1000) }); // Return 1000 most recent logs
     } catch (error) {
       console.error("Error reading logs:", error);
       res.status(500).json({ error: "Failed to read logs" });
@@ -63,6 +71,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
 
   return httpServer;
+}
+
+// Efficient function to read last N lines from a file without loading entire file
+async function readLastLines(filePath: string, numLines: number): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const lines: string[] = [];
+    const fileStream = createReadStream(filePath, { encoding: 'utf8' });
+    const rl = createInterface({
+      input: fileStream,
+      crlfDelay: Infinity
+    });
+
+    rl.on('line', (line) => {
+      lines.push(line);
+      // Keep only the last numLines in memory
+      if (lines.length > numLines) {
+        lines.shift();
+      }
+    });
+
+    rl.on('close', () => {
+      resolve(lines.join('\n'));
+    });
+
+    rl.on('error', (error) => {
+      reject(error);
+    });
+  });
 }
 
 interface LogEntry {
