@@ -115,82 +115,86 @@ export default function ProductInfrastructure({
   };
 
   return (
-    <div className="flex flex-col h-full p-6 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2" data-testid="text-page-title">
-            <Monitor className="h-8 w-8 text-primary" />
-            {currentProduct.name} Infrastructure
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Manage servers and environments across all clients
-          </p>
+    <div className="flex flex-col h-full overflow-hidden">
+      {/* Header - Fixed */}
+      <div className="flex-shrink-0 p-6 pb-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold flex items-center gap-2" data-testid="text-page-title">
+              <Monitor className="h-8 w-8 text-primary" />
+              {currentProduct.name} Infrastructure
+            </h1>
+            <p className="text-muted-foreground mt-1">
+              Manage servers and environments across all clients
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Summary Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-blue-500" />
-              Clients
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold" data-testid="text-total-clients">
-              {visibleClients.length}
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <Activity className="h-4 w-4 text-green-500" />
-              Environments
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold" data-testid="text-total-environments">
-              {totalEnvironments}
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <Server className="h-4 w-4 text-purple-500" />
-              Servers
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-2">
-              <div className="text-2xl font-bold" data-testid="text-total-servers">
-                {onlineServers}/{totalServers}
+      {/* Scrollable Content Area */}
+      <div className="flex-1 overflow-y-auto px-6 space-y-6">
+        {/* Summary Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium flex items-center gap-2">
+                <Building2 className="h-4 w-4 text-blue-500" />
+                Clients
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold" data-testid="text-total-clients">
+                {visibleClients.length}
               </div>
-              <Badge variant="outline" className="text-xs">
-                {totalServers > 0 ? Math.round((onlineServers / totalServers) * 100) : 0}% Online
-              </Badge>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium flex items-center gap-2">
+                <Activity className="h-4 w-4 text-green-500" />
+                Environments
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold" data-testid="text-total-environments">
+                {totalEnvironments}
+              </div>
+            </CardContent>
+          </Card>
 
-      {/* Client Accordion */}
-      <Card className="flex-1">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Users className="h-5 w-5" />
-            Infrastructure by Client
-          </CardTitle>
-          <CardDescription>
-            Expand clients to view their environments and servers
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="pt-0">
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium flex items-center gap-2">
+                <Server className="h-4 w-4 text-purple-500" />
+                Servers
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex items-center gap-2">
+                <div className="text-2xl font-bold" data-testid="text-total-servers">
+                  {onlineServers}/{totalServers}
+                </div>
+                <Badge variant="outline" className="text-xs">
+                  {totalServers > 0 ? Math.round((onlineServers / totalServers) * 100) : 0}% Online
+                </Badge>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Client Accordion */}
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="h-5 w-5" />
+              Infrastructure by Client
+            </CardTitle>
+            <CardDescription>
+              Expand clients to view their environments and servers
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="pt-0">
           <Accordion type="single" collapsible className="space-y-2">
             {visibleClients.map((client) => {
               const clientServers = client.environments.reduce((acc, env) => acc + env.servers.length, 0);
@@ -303,8 +307,9 @@ export default function ProductInfrastructure({
               );
             })}
           </Accordion>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

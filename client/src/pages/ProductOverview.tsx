@@ -63,7 +63,10 @@ export default function ProductOverview({ products, onProductSelect, userRole, u
             <Card 
               key={product.id} 
               className="hover-elevate cursor-pointer transition-all duration-200"
-              onClick={() => onProductSelect(product.id)}
+              onClick={() => {
+                onProductSelect(product.id);
+                setLocation('/infrastructure');
+              }}
               data-testid={`card-product-${product.id}`}
             >
               <CardHeader className="pb-3">
