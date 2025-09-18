@@ -1,4 +1,4 @@
-import { Bot, Calendar, Settings, Home, Activity, LogOut, User, LayoutGrid } from "lucide-react";
+import { Calendar, Settings, Home, Activity, User, LayoutGrid } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -11,7 +11,6 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { Button } from "@/components/ui/button";
 import { ProductSelector, type Product } from "./ProductSelector";
 import type { UserSession } from "./UserLogin";
 
@@ -28,7 +27,6 @@ interface AppSidebarProps {
     environmentId?: string;
   }) => void;
   userSession: UserSession;
-  onLogout: () => void;
 }
 
 // Navigation items
@@ -41,7 +39,7 @@ const navigationItems = [
   {
     title: "AI Analysis", 
     url: "/ai-analysis",
-    icon: Bot,
+    icon: Activity,
   },
   {
     title: "AI Logs Viewer",
@@ -73,19 +71,17 @@ export function AppSidebar({
   userRole,
   userClientId,
   onSelectionChange,
-  userSession,
-  onLogout
+  userSession
 }: AppSidebarProps) {
   return (
     <Sidebar>
       <SidebarHeader className="p-6">
-        <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-            <Bot className="h-4 w-4 text-primary-foreground" />
-          </div>
+        <div className="flex items-center gap-3">
           <div>
-            <h2 className="font-semibold text-sidebar-foreground">OpsIntelligence</h2>
-            <p className="text-xs text-sidebar-foreground/70">Platform</p>
+            <h1 className="text-2xl font-bold text-sidebar-foreground" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+              insurity
+            </h1>
+            <h2 className="text-sm font-semibold text-sidebar-foreground">OpsIntelligence Platform</h2>
           </div>
         </div>
       </SidebarHeader>
