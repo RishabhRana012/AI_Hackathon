@@ -129,29 +129,16 @@ export function AppSidebar({
       </SidebarContent>
 
       <SidebarFooter className="p-4">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 p-2 rounded-md bg-sidebar-accent/50">
-            <User className="h-4 w-4 text-sidebar-foreground" />
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-sidebar-foreground truncate">
-                {userSession.username}
-              </p>
-              <p className="text-xs text-sidebar-foreground/70 capitalize">
-                {userSession.role} {userSession.clientName && `• ${userSession.clientName}`}
-              </p>
-            </div>
+        <div className="flex items-center gap-2 p-2 rounded-md bg-sidebar-accent/50">
+          <User className="h-4 w-4 text-sidebar-foreground" />
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium text-sidebar-foreground truncate">
+              {userSession.username}
+            </p>
+            <p className="text-xs text-sidebar-foreground/70 capitalize">
+              {userSession.role} {userSession.clientName && `• ${userSession.clientName}`}
+            </p>
           </div>
-          
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onLogout}
-            className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent"
-            data-testid="button-logout"
-          >
-            <LogOut className="h-4 w-4 mr-2" />
-            Logout
-          </Button>
         </div>
       </SidebarFooter>
     </Sidebar>

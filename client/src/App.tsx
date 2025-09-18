@@ -5,6 +5,8 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Button } from "@/components/ui/button";
+import { LogOut } from "lucide-react";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AppSidebar } from "@/components/AppSidebar";
@@ -503,7 +505,7 @@ function App() {
                   <div className="flex items-center gap-2">
                     <SidebarTrigger data-testid="button-sidebar-toggle" />
                     <div>
-                      <h1 className="font-semibold text-lg">DevOps AI Dashboard</h1>
+                      <h1 className="font-semibold text-lg">OpsIntelligence Platform</h1>
                       <p className="text-xs text-muted-foreground">
                         {getCurrentContext()}
                       </p>
@@ -514,6 +516,16 @@ function App() {
                       <p className="text-xs text-muted-foreground">{userSession.username}</p>
                       <p className="text-xs text-muted-foreground capitalize">{userSession.role}</p>
                     </div>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={handleLogout}
+                      className="text-muted-foreground hover:text-foreground"
+                      data-testid="button-logout"
+                    >
+                      <LogOut className="h-4 w-4 mr-1" />
+                      <span className="hidden sm:inline">Logout</span>
+                    </Button>
                     <ThemeToggle />
                   </div>
                 </header>
