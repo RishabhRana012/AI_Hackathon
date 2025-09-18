@@ -145,12 +145,12 @@ export default function Playbooks({
         id: `exec-${Date.now()}`,
         playbookId,
         playbookName: playbook.name,
-        status: "running",
+        status: "running" as const,
         startTime: new Date(),
         progress: 0,
         currentStep: "Initializing...",
         logs: [`Starting execution of ${playbook.name}...`]
-      });
+      } as any);
     }
   };
 
@@ -161,7 +161,7 @@ export default function Playbooks({
 
   const getPlaybookStats = () => {
     const total = mockPlaybooks.length;
-    const categories = [...new Set(mockPlaybooks.map(p => p.category))].length;
+    const categories = Array.from(new Set(mockPlaybooks.map(p => p.category))).length;
     const avgSuccess = Math.round(
       mockPlaybooks.reduce((sum, p) => sum + p.successRate, 0) / total
     );
