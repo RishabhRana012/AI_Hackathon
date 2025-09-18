@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -259,6 +259,8 @@ function Router({
   onLayoutChange?: (layout: string) => void;
   onSelectionChange: (selection: { productId?: string; clientId?: string; environmentId?: string }) => void;
 }) {
+  const [, setLocation] = useLocation();
+  
   return (
     <Switch>
       <Route path="/" component={() => {
@@ -281,6 +283,7 @@ function Router({
                   clientId: product.clients[0].id,
                   environmentId: product.clients[0].environments[0]?.id
                 });
+                setLocation('/dashboard');
               }
             }}
           />
@@ -300,6 +303,7 @@ function Router({
                     clientId: userSession.clientId,
                     environmentId: clientData.environments[0]?.id
                   });
+                  setLocation('/dashboard');
                 }
               }
             }}

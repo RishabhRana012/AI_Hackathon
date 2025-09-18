@@ -73,3 +73,18 @@ The application is designed to integrate with several external systems and servi
 - Automated incident detection and response suggestions
 
 The architecture supports both development and production deployment scenarios, with environment-specific configurations and optimizations. The modular design allows for easy scaling and feature additions as the platform evolves.
+
+## Recent Changes
+
+### Product Overview Client Filtering & Navigation (Latest)
+- **Issue Resolved**: ProductOverview component was using hardcoded `allProducts` array instead of filtered products prop, and product selection wasn't navigating to dashboard
+- **Root Causes**: 
+  1. Component ignored the filtered products passed to it and displayed all products to all users
+  2. Product card clicks only updated selection state but didn't navigate to dashboard route
+- **Fixes Applied**: 
+  1. Updated ProductOverview to use the `products` prop instead of hardcoded data
+  2. Added programmatic navigation using wouter's `useLocation` hook to navigate to `/dashboard` after product selection
+- **Client-Scoped Metrics**: Metrics now calculate from only the current client's data, not aggregated across all clients
+- **Dynamic Descriptions**: Page descriptions now show client-specific text (e.g., "Microsoft Corporation products and infrastructure status")
+- **Navigation Flow**: Product card clicks now properly navigate users from Product Overview to product-specific dashboards
+- **Status**: Complete - All clients see only their assigned products with accurate metrics and working navigation
