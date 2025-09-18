@@ -272,6 +272,7 @@ function Router({
         return userSession?.role === "admin" ? (
           <ProductOverview 
             products={mockProducts}
+            userRole={userSession.role}
             onProductSelect={(productId) => {
               const product = mockProducts.find(p => p.id === productId);
               if (product && product.clients.length > 0) {
@@ -286,6 +287,9 @@ function Router({
         ) : (
           <ProductOverview 
             products={filteredProducts}
+            userRole={userSession?.role}
+            userClientName={userSession?.clientName}
+            userClientId={userSession?.clientId}
             onProductSelect={(productId) => {
               const product = filteredProducts.find(p => p.id === productId);
               if (product && userSession?.clientId) {

@@ -7,59 +7,19 @@ import type { Product } from "@/components/ProductSelector";
 interface ProductOverviewProps {
   products: Product[];
   onProductSelect: (productId: string) => void;
+  userRole?: "admin" | "client";
+  userClientName?: string;
+  userClientId?: string;
 }
 
-// Enhanced product list based on Insurity's actual products
-const productMetrics = {
-  "surepatc": { servers: 15, environments: 3, status: "healthy" },
-  "bin": { servers: 8, environments: 2, status: "healthy" },
-  "claims": { servers: 18, environments: 3, status: "warning" },
-  "qlik": { servers: 4, environments: 1, status: "healthy" },
-  "underwriting": { servers: 12, environments: 3, status: "healthy" },
-  "bridge": { servers: 6, environments: 2, status: "healthy" },
-  "codeobjects": { servers: 5, environments: 2, status: "healthy" },
-  "code": { servers: 7, environments: 2, status: "healthy" },
-  "conceptone": { servers: 10, environments: 3, status: "healthy" },
-  "cxp": { servers: 9, environments: 2, status: "warning" },
-  "dhdata": { servers: 11, environments: 3, status: "healthy" },
-  "ids": { servers: 8, environments: 2, status: "healthy" },
-  "sure": { servers: 20, environments: 4, status: "healthy" },
-  "ims": { servers: 13, environments: 3, status: "healthy" },
-  "spatialkey": { servers: 6, environments: 2, status: "healthy" },
-  "maprisk": { servers: 7, environments: 2, status: "healthy" },
-  "valen": { servers: 9, environments: 3, status: "healthy" },
-  "ssg": { servers: 5, environments: 2, status: "healthy" },
-  "wcxp": { servers: 8, environments: 2, status: "warning" },
-};
 
-const allProducts = [
-  { id: "surepatc", name: "SurePatc", description: "Insurance policy patching and management system" },
-  { id: "bin", name: "BIN", description: "Business Intelligence and Analytics Platform" },
-  { id: "bridge", name: "Bridge", description: "Integration and connectivity platform" },
-  { id: "codeobjects", name: "CodeObjects", description: "Object-oriented development framework" },
-  { id: "code", name: "Code", description: "Development and code management platform" },
-  { id: "conceptone", name: "ConceptOne", description: "Unified business concept management" },
-  { id: "cxp", name: "CXP", description: "Customer experience platform" },
-  { id: "dhdata", name: "DH/Data", description: "Data handling and processing system" },
-  { id: "ids", name: "IDS", description: "Intrusion detection and security system" },
-  { id: "sure", name: "Sure", description: "Core insurance processing platform" },
-  { id: "ims", name: "IMS", description: "Information management system" },
-  { id: "qlik", name: "Qlik", description: "Business intelligence and data visualization" },
-  { id: "spatialkey", name: "SpatialKey", description: "Geographic data analysis and mapping" },
-  { id: "claims", name: "Claims", description: "Insurance claims processing and management" },
-  { id: "maprisk", name: "Maprisk", description: "Risk mapping and assessment tools" },
-  { id: "underwriting", name: "Underwriting", description: "Insurance underwriting and risk assessment" },
-  { id: "valen", name: "Valen", description: "Data analytics and validation platform" },
-  { id: "ssg", name: "SSG", description: "Secure service gateway" },
-  { id: "wcxp", name: "WCXP", description: "Workers' compensation experience platform" },
-];
-
-export default function ProductOverview({ products, onProductSelect }: ProductOverviewProps) {
+export default function ProductOverview({ products, onProductSelect, userRole, userClientName, userClientId }: ProductOverviewProps) {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "healthy": return "bg-green-500/10 text-green-600 border-green-500/20";
       case "warning": return "bg-yellow-500/10 text-yellow-600 border-yellow-500/20";
       case "error": return "bg-red-500/10 text-red-600 border-red-500/20";
+      case "unknown": return "bg-gray-500/10 text-gray-600 border-gray-500/20";
       default: return "bg-gray-500/10 text-gray-600 border-gray-500/20";
     }
   };
@@ -69,14 +29,33 @@ export default function ProductOverview({ products, onProductSelect }: ProductOv
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-2" data-testid="text-page-title">Product Overview</h1>
         <p className="text-muted-foreground">
-          Comprehensive view of all Insurity products and their infrastructure status
+          {userRole === "client" && userClientName 
+            ? `${userClientName} products and infrastructure status`
+            : "Comprehensive view of all Insurity products and their infrastructure status"
+          }
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {allProducts.map((product) => {
-          const metrics = productMetrics[product.id as keyof typeof productMetrics] || 
-                         { servers: 0, environments: 0, status: "unknown" };
+        {products.map((product) => {
+          // Filter clients based on user role - for client users, only show their own data
+          const relevantClients = userRole === "client" && userClientId
+            ? product.clients.filter(client => client.id === userClientId)
+            : product.clients;
+          
+          // Calculate metrics from relevant clients only
+          const totalServers = relevantClients.reduce((acc, client) => 
+            acc + client.environments.reduce((envAcc, env) => envAcc + env.servers.length, 0), 0);
+          const totalEnvironments = relevantClients.reduce((acc, client) => 
+            acc + client.environments.length, 0);
+          const healthyServers = relevantClients.reduce((acc, client) => 
+            acc + client.environments.reduce((envAcc, env) => 
+              envAcc + env.servers.filter(s => s.status === "online").length, 0), 0);
+          
+          // Determine overall status
+          const status = totalServers === 0 ? "unknown" :
+                        healthyServers === totalServers ? "healthy" : 
+                        (healthyServers / totalServers > 0.8) ? "warning" : "error";
           
           return (
             <Card 
@@ -97,9 +76,9 @@ export default function ProductOverview({ products, onProductSelect }: ProductOv
                   </div>
                   <Badge 
                     variant="outline" 
-                    className={`text-xs ${getStatusColor(metrics.status)}`}
+                    className={`text-xs ${getStatusColor(status)}`}
                   >
-                    {metrics.status}
+                    {status}
                   </Badge>
                 </div>
                 <CardDescription className="text-sm">
@@ -113,7 +92,7 @@ export default function ProductOverview({ products, onProductSelect }: ProductOv
                     <div className="flex items-center justify-center gap-1 mb-1">
                       <Server className="h-4 w-4 text-muted-foreground" />
                       <span className="text-2xl font-bold" data-testid={`text-server-count-${product.id}`}>
-                        {metrics.servers}
+                        {totalServers}
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground">Servers</p>
@@ -123,7 +102,7 @@ export default function ProductOverview({ products, onProductSelect }: ProductOv
                     <div className="flex items-center justify-center gap-1 mb-1">
                       <Activity className="h-4 w-4 text-muted-foreground" />
                       <span className="text-2xl font-bold">
-                        {metrics.environments}
+                        {totalEnvironments}
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground">Environments</p>
