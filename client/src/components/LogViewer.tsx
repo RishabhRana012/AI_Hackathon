@@ -127,13 +127,13 @@ export function LogViewer({
   const warnCount = logs.filter(log => log.level === "WARN").length;
 
   return (
-    <Card className="flex flex-col h-full">
-      <CardHeader className="flex-shrink-0">
+    <div className="flex flex-col h-full">
+      <div className="flex-shrink-0 border-b p-6">
         <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <Calendar className="h-5 w-5" />
-            Log Analysis
-          </CardTitle>
+            <h3 className="text-lg font-semibold">Log Analysis</h3>
+          </div>
           <div className="flex items-center gap-2">
             <Badge variant="destructive" className="text-xs">
               {errorCount} errors
@@ -160,50 +160,51 @@ export function LogViewer({
             </Button>
           </div>
         </div>
-      </CardHeader>
+      </div>
       
-      <CardContent className="flex-1 flex flex-col gap-4 p-0">
-        <div className="flex-shrink-0 px-6 space-y-4">
-          <div className="flex gap-2">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Search logs..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
-                data-testid="input-log-search"
-              />
-            </div>
-            <Select value={selectedLevel} onValueChange={setSelectedLevel}>
-              <SelectTrigger className="w-32">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Levels</SelectItem>
-                <SelectItem value="ERROR">Error</SelectItem>
-                <SelectItem value="WARN">Warning</SelectItem>
-                <SelectItem value="INFO">Info</SelectItem>
-                <SelectItem value="DEBUG">Debug</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={selectedService} onValueChange={setSelectedService}>
-              <SelectTrigger className="w-40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Services</SelectItem>
-                {services.map(service => (
-                  <SelectItem key={service} value={service}>
-                    {service}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+      <div className="flex-shrink-0 p-6 border-b space-y-4">
+        <div className="flex gap-2">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search logs..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-10"
+              data-testid="input-log-search"
+            />
           </div>
+          <Select value={selectedLevel} onValueChange={setSelectedLevel}>
+            <SelectTrigger className="w-32">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Levels</SelectItem>
+              <SelectItem value="ERROR">Error</SelectItem>
+              <SelectItem value="WARN">Warning</SelectItem>
+              <SelectItem value="INFO">Info</SelectItem>
+              <SelectItem value="DEBUG">Debug</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={selectedService} onValueChange={setSelectedService}>
+            <SelectTrigger className="w-40">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Services</SelectItem>
+              {services.map(service => (
+                <SelectItem key={service} value={service}>
+                  {service}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
+      </div>
 
-        <ScrollArea className="flex-1 px-6" data-testid="log-entries">
+      <div className="flex-1 min-h-0 relative">
+        <ScrollArea className="absolute inset-0" data-testid="log-entries">
+          <div className="p-6">
           {!selectedProduct || !selectedClient || !selectedEnvironment ? (
             <div className="text-center text-muted-foreground py-8">
               <Calendar className="h-12 w-12 mx-auto mb-4 opacity-50" />

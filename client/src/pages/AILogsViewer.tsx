@@ -126,8 +126,8 @@ export default function AILogsViewer({
       </Card>
 
       {/* Log Viewer */}
-      <Card className="flex-1">
-        <CardHeader>
+      <Card className="flex-1 flex flex-col overflow-hidden">
+        <CardHeader className="flex-shrink-0">
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <FileText className="h-5 w-5" />
@@ -138,15 +138,13 @@ export default function AILogsViewer({
             </Badge>
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-0 flex-1">
-          <div className="h-[600px]">
-            <LogViewer
-              selectedProduct={selectedProduct}
-              selectedClient={selectedClient}
-              selectedEnvironment={selectedEnvironment}
-              searchQuery={searchTerm}
-            />
-          </div>
+        <CardContent className="p-0 flex-1 overflow-hidden">
+          <LogViewer
+            selectedProduct={selectedProduct}
+            selectedClient={selectedClient}
+            selectedEnvironment={selectedEnvironment}
+            searchQuery={searchTerm}
+          />
         </CardContent>
       </Card>
 
