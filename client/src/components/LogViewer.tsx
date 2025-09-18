@@ -260,8 +260,9 @@ export function LogViewer({
               ))}
             </div>
           )}
+          </div>
         </ScrollArea>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
