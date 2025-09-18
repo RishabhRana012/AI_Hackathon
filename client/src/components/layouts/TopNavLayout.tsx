@@ -77,9 +77,9 @@ export function TopNavLayout({
       {/* Top Navigation Bar */}
       <header className="border-b bg-card/50 backdrop-blur supports-[backdrop-filter]:bg-card/20">
         <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-16 py-2">
             {/* Logo and Branding */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 min-w-0 flex-shrink-0">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
                   <Server className="w-4 h-4 text-white" />
@@ -92,14 +92,14 @@ export function TopNavLayout({
             </div>
 
             {/* Central Navigation */}
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-1 flex-1 justify-center max-w-none">
               {navigationItems.map((item) => {
                 const isActive = location === item.path;
                 return (
                   <Link key={item.path} href={item.path}>
                     <Button
                       variant={isActive ? "secondary" : "ghost"}
-                      className="gap-2 h-10"
+                      className="gap-2 h-9"
                       data-testid={`nav-${item.label.toLowerCase().replace(' ', '-')}`}
                     >
                       <item.icon className="w-4 h-4" />
@@ -111,10 +111,10 @@ export function TopNavLayout({
             </nav>
 
             {/* User Info and Controls */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0 flex-shrink-0">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="gap-2">
+                  <Button variant="ghost" className="gap-2 h-9">
                     <User className="w-4 h-4" />
                     <span className="hidden md:inline">{userSession.username}</span>
                     <ChevronDown className="w-3 h-3" />
