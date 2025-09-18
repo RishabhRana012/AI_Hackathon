@@ -33,14 +33,14 @@ const mockProducts: Product[] = [
     description: "Insurance policy patching and management system",
     clients: [
       {
-        id: "abc-corp",
-        name: "ABC Corporation",
+        id: "apple",
+        name: "Apple Inc.",
         environments: [
           {
             id: "surepatc-test",
             name: "Test Environment",
             type: "Test",
-            logPath: "/shared/logs/surepatc/abc/test/",
+            logPath: "/shared/logs/surepatc/apple/test/",
             servers: [
               { id: "surepatc-app-test-01", name: "SurePatc App Test 01", type: "app", status: "online", ipAddress: "10.0.1.10" },
               { id: "surepatc-web-test-01", name: "SurePatc Web Test 01", type: "web", status: "online", ipAddress: "10.0.1.11" },
@@ -51,7 +51,7 @@ const mockProducts: Product[] = [
             id: "surepatc-preprod",
             name: "Pre-Production",
             type: "PreProd",
-            logPath: "/shared/logs/surepatc/abc/preprod/",
+            logPath: "/shared/logs/surepatc/apple/preprod/",
             servers: [
               { id: "surepatc-app-preprod-01", name: "SurePatc App PreProd 01", type: "app", status: "warning", ipAddress: "10.0.2.10" },
               { id: "surepatc-web-preprod-01", name: "SurePatc Web PreProd 01", type: "web", status: "online", ipAddress: "10.0.2.11" },
@@ -62,7 +62,7 @@ const mockProducts: Product[] = [
             id: "surepatc-prod",
             name: "Production",
             type: "Prod",
-            logPath: "/shared/logs/surepatc/abc/prod/",
+            logPath: "/shared/logs/surepatc/apple/prod/",
             servers: [
               { id: "surepatc-app-prod-01", name: "SurePatc App Prod 01", type: "app", status: "online", ipAddress: "10.0.3.10" },
               { id: "surepatc-app-prod-02", name: "SurePatc App Prod 02", type: "app", status: "online", ipAddress: "10.0.3.15" },
@@ -81,14 +81,14 @@ const mockProducts: Product[] = [
     description: "Business Intelligence and Analytics Platform",
     clients: [
       {
-        id: "abc-corp",
-        name: "ABC Corporation", 
+        id: "google",
+        name: "Google LLC", 
         environments: [
           {
             id: "bin-test",
             name: "Test Environment",
             type: "Test",
-            logPath: "/shared/logs/bin/abc/test/",
+            logPath: "/shared/logs/bin/google/test/",
             servers: [
               { id: "bin-app-test-01", name: "BIN App Test 01", type: "app", status: "online", ipAddress: "10.0.1.20" },
               { id: "bin-rsp-test-01", name: "BIN RSP Test 01", type: "rsp", status: "online", ipAddress: "10.0.1.21" }
@@ -98,7 +98,7 @@ const mockProducts: Product[] = [
             id: "bin-prod",
             name: "Production",
             type: "Prod",
-            logPath: "/shared/logs/bin/abc/prod/",
+            logPath: "/shared/logs/bin/google/prod/",
             servers: [
               { id: "bin-app-prod-01", name: "BIN App Prod 01", type: "app", status: "online", ipAddress: "10.0.3.20" },
               { id: "bin-web-prod-01", name: "BIN Web Prod 01", type: "web", status: "online", ipAddress: "10.0.3.21" },
@@ -115,14 +115,14 @@ const mockProducts: Product[] = [
     description: "Insurance claims processing and management system",
     clients: [
       {
-        id: "abc-corp",
-        name: "ABC Corporation",
+        id: "apple",
+        name: "Apple Inc.",
         environments: [
           {
             id: "claims-test",
             name: "Test Environment", 
             type: "Test",
-            logPath: "/shared/logs/claims/abc/test/",
+            logPath: "/shared/logs/claims/apple/test/",
             servers: [
               { id: "claims-app-test-01", name: "Claims App Test 01", type: "app", status: "online", ipAddress: "10.0.1.30" },
               { id: "claims-web-test-01", name: "Claims Web Test 01", type: "web", status: "online", ipAddress: "10.0.1.31" }
@@ -132,7 +132,7 @@ const mockProducts: Product[] = [
             id: "claims-preprod",
             name: "Pre-Production",
             type: "PreProd", 
-            logPath: "/shared/logs/claims/abc/preprod/",
+            logPath: "/shared/logs/claims/apple/preprod/",
             servers: [
               { id: "claims-app-preprod-01", name: "Claims App PreProd 01", type: "app", status: "error", ipAddress: "10.0.2.30" },
               { id: "claims-web-preprod-01", name: "Claims Web PreProd 01", type: "web", status: "online", ipAddress: "10.0.2.31" },
@@ -143,13 +143,40 @@ const mockProducts: Product[] = [
             id: "claims-prod",
             name: "Production",
             type: "Prod",
-            logPath: "/shared/logs/claims/abc/prod/",
+            logPath: "/shared/logs/claims/apple/prod/",
             servers: [
               { id: "claims-app-prod-01", name: "Claims App Prod 01", type: "app", status: "online", ipAddress: "10.0.3.30" },
               { id: "claims-app-prod-02", name: "Claims App Prod 02", type: "app", status: "online", ipAddress: "10.0.3.35" },
               { id: "claims-web-prod-01", name: "Claims Web Prod 01", type: "web", status: "online", ipAddress: "10.0.3.31" },
               { id: "claims-db-prod-01", name: "Claims DB Prod 01", type: "database", status: "online", ipAddress: "10.0.3.32" },
               { id: "claims-apppool-prod-01", name: "Claims App Pool 01", type: "apppool", status: "online", ipAddress: "10.0.3.33" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "microsoft",
+        name: "Microsoft Corporation",
+        environments: [
+          {
+            id: "claims-test-ms",
+            name: "Test Environment", 
+            type: "Test",
+            logPath: "/shared/logs/claims/microsoft/test/",
+            servers: [
+              { id: "claims-app-test-ms-01", name: "Claims App Test MS 01", type: "app", status: "online", ipAddress: "10.0.1.130" },
+              { id: "claims-web-test-ms-01", name: "Claims Web Test MS 01", type: "web", status: "online", ipAddress: "10.0.1.131" }
+            ]
+          },
+          {
+            id: "claims-prod-ms",
+            name: "Production",
+            type: "Prod",
+            logPath: "/shared/logs/claims/microsoft/prod/",
+            servers: [
+              { id: "claims-app-prod-ms-01", name: "Claims App Prod MS 01", type: "app", status: "online", ipAddress: "10.0.3.130" },
+              { id: "claims-web-prod-ms-01", name: "Claims Web Prod MS 01", type: "web", status: "online", ipAddress: "10.0.3.131" },
+              { id: "claims-db-prod-ms-01", name: "Claims DB Prod MS 01", type: "database", status: "online", ipAddress: "10.0.3.132" }
             ]
           }
         ]
@@ -162,14 +189,14 @@ const mockProducts: Product[] = [
     description: "Business intelligence and data visualization platform",
     clients: [
       {
-        id: "abc-corp",
-        name: "ABC Corporation",
+        id: "google",
+        name: "Google LLC",
         environments: [
           {
             id: "qlik-prod",
             name: "Production",
             type: "Prod",
-            logPath: "/shared/logs/qlik/abc/prod/",
+            logPath: "/shared/logs/qlik/google/prod/",
             servers: [
               { id: "qlik-app-prod-01", name: "Qlik Server Prod 01", type: "app", status: "online", ipAddress: "10.0.3.40" },
               { id: "qlik-web-prod-01", name: "Qlik Web Prod 01", type: "web", status: "maintenance", ipAddress: "10.0.3.41" }
@@ -185,14 +212,14 @@ const mockProducts: Product[] = [
     description: "Insurance underwriting and risk assessment system",
     clients: [
       {
-        id: "abc-corp", 
-        name: "ABC Corporation",
+        id: "microsoft", 
+        name: "Microsoft Corporation",
         environments: [
           {
             id: "underwriting-test",
             name: "Test Environment",
             type: "Test",
-            logPath: "/shared/logs/underwriting/abc/test/",
+            logPath: "/shared/logs/underwriting/microsoft/test/",
             servers: [
               { id: "underwriting-app-test-01", name: "Underwriting App Test 01", type: "app", status: "online", ipAddress: "10.0.1.50" },
               { id: "underwriting-db-test-01", name: "Underwriting DB Test 01", type: "database", status: "online", ipAddress: "10.0.1.51" }
@@ -202,7 +229,7 @@ const mockProducts: Product[] = [
             id: "underwriting-prod", 
             name: "Production",
             type: "Prod",
-            logPath: "/shared/logs/underwriting/abc/prod/",
+            logPath: "/shared/logs/underwriting/microsoft/prod/",
             servers: [
               { id: "underwriting-app-prod-01", name: "Underwriting App Prod 01", type: "app", status: "online", ipAddress: "10.0.3.50" },
               { id: "underwriting-web-prod-01", name: "Underwriting Web Prod 01", type: "web", status: "online", ipAddress: "10.0.3.51" },
@@ -234,8 +261,15 @@ function Router({
 }) {
   return (
     <Switch>
-      <Route path="/" component={() => 
-        userSession?.role === "admin" ? (
+      <Route path="/" component={() => {
+        // Filter products by client for client users
+        const filteredProducts = userSession?.role === "client" && userSession?.clientId
+          ? mockProducts.filter(product => 
+              product.clients.some(client => client.id === userSession.clientId)
+            )
+          : mockProducts;
+
+        return userSession?.role === "admin" ? (
           <ProductOverview 
             products={mockProducts}
             onProductSelect={(productId) => {
@@ -250,14 +284,24 @@ function Router({
             }}
           />
         ) : (
-          <Dashboard 
-            selectedProduct={selectedProduct}
-            selectedClient={selectedClient}
-            selectedEnvironment={selectedEnvironment}
-            userSession={userSession}
+          <ProductOverview 
+            products={filteredProducts}
+            onProductSelect={(productId) => {
+              const product = filteredProducts.find(p => p.id === productId);
+              if (product && userSession?.clientId) {
+                const clientData = product.clients.find(c => c.id === userSession.clientId);
+                if (clientData) {
+                  onSelectionChange({
+                    productId,
+                    clientId: userSession.clientId,
+                    environmentId: clientData.environments[0]?.id
+                  });
+                }
+              }
+            }}
           />
-        )
-      } />
+        );
+      }} />
       <Route path="/dashboard" component={() => 
         <Dashboard 
           selectedProduct={selectedProduct}

@@ -23,10 +23,10 @@ interface UserLoginProps {
 const credentials = {
   // Admin users
   "admin": { password: "admin123", role: "admin" as const },
-  // Client users - role and client determined by username
-  "client": { password: "client123", role: "client" as const, clientId: "abc-corp", clientName: "ABC Corporation" },
-  "xyz-user": { password: "xyz123", role: "client" as const, clientId: "xyz-ltd", clientName: "XYZ Limited" },
-  "global-user": { password: "global123", role: "client" as const, clientId: "global-ins", clientName: "Global Insurance Co" },
+  // Client users - specific companies with their own product access
+  "apple": { password: "apple123", role: "client" as const, clientId: "apple", clientName: "Apple Inc." },
+  "google": { password: "google123", role: "client" as const, clientId: "google", clientName: "Google LLC" },
+  "microsoft": { password: "microsoft123", role: "client" as const, clientId: "microsoft", clientName: "Microsoft Corporation" },
 };
 
 export function UserLogin({ onLogin }: UserLoginProps) {
@@ -162,9 +162,9 @@ export function UserLogin({ onLogin }: UserLoginProps) {
             <p className="mb-2 text-white">Demo Credentials:</p>
             <div className="space-y-1 text-xs">
               <p><strong className="text-white">Admin:</strong> admin / admin123</p>
-              <p><strong className="text-white">Client:</strong> client / client123</p>
-              <p><strong className="text-white">XYZ Client:</strong> xyz-user / xyz123</p>
-              <p><strong className="text-white">Global Client:</strong> global-user / global123</p>
+              <p><strong className="text-white">Apple:</strong> apple / apple123</p>
+              <p><strong className="text-white">Google:</strong> google / google123</p>
+              <p><strong className="text-white">Microsoft:</strong> microsoft / microsoft123</p>
             </div>
           </div>
         </CardContent>
