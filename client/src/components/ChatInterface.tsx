@@ -63,7 +63,24 @@ export function ChatInterface({
         const response = await fetch(`/api/logs/${selectedProduct}/${selectedClient}/${selectedEnvironment}`);
         const data = await response.json();
         
+        if (!response.ok) {
+          throw new Error(data.error || `HTTP ${response.status}: ${response.statusText}`);
+        }
+        
         const logs = data.logs || [];
+        
+        if (logs.length === 0) {
+          const aiMessage: ChatMessage = {
+            id: `ai-${Date.now()}`,
+            type: "ai",
+            content: data.error || "No logs found for the selected environment. Please check your selection or try refreshing.",
+            timestamp: new Date(),
+          };
+          setMessages(prev => [...prev, aiMessage]);
+          setIsLoading(false);
+          return;
+        }
+        
         const errorLogs = logs.filter((log: any) => log.level === "ERROR");
         const warnLogs = logs.filter((log: any) => log.level === "WARN");
         const query = inputValue.trim().toLowerCase();

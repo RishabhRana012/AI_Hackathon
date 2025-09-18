@@ -132,16 +132,16 @@ function parseIISAccessLogs(lines: string[], fileName: string): LogEntry[] {
     // Skip comment lines
     if (line.startsWith('#') || !line.trim()) continue;
     
-    const parts = line.split(' ');
-    if (parts.length < 15) continue;
+    // Parse format: IP - - [timestamp] "METHOD path HTTP/1.1" status size "-" "user-agent"
+    const match = line.match(/^(\S+) - - \[([^\]]+)\] "(\S+) (\S+) HTTP\/[\d.]+"\s+(\d+)\s+(\d+)\s+"[^"]*"\s+"([^"]*)"$/);
+    if (!match) continue;
     
-    const [date, time, siteName, serverIP, method, uri, query, port, username, clientIP, userAgent, cookie, referer, host, status] = parts;
+    const [, clientIP, timestamp, method, uri, status, size, userAgent] = match;
     
-    const timestamp = `${date} ${time}`;
     const level = parseInt(status) >= 400 ? "ERROR" : parseInt(status) >= 300 ? "WARN" : "INFO";
     const service = "IIS-WebServer";
     const message = `${method} ${uri} - Status: ${status}`;
-    const details = `Client: ${clientIP}, User: ${username || 'anonymous'}, User-Agent: ${decodeURIComponent(userAgent || '')}`;
+    const details = `Client: ${clientIP}, Size: ${size}b, User-Agent: ${userAgent}`;
     
     logs.push({
       id: `iis-${Date.now()}-${Math.random()}`,
@@ -159,29 +159,35 @@ function parseIISAccessLogs(lines: string[], fileName: string): LogEntry[] {
 function parseIISErrorLogs(lines: string[], fileName: string): LogEntry[] {
   const logs: LogEntry[] = [];
   
-  for (const line of lines) {
-    // Skip comment lines
-    if (line.startsWith('#') || !line.trim()) continue;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim()) continue;
     
-    const parts = line.split(' ');
-    if (parts.length < 10) continue;
-    
-    const [date, time, serverIP, method, uri, query, port, clientIP, version, userAgent, status] = parts;
-    
-    const timestamp = `${date} ${time}`;
-    const level = "ERROR";
-    const service = "IIS-ErrorLog";
-    const message = `${method} ${uri} - HTTP ${status}`;
-    const details = `Client: ${clientIP}, Server: ${serverIP}, User-Agent: ${decodeURIComponent(userAgent || '')}`;
-    
-    logs.push({
-      id: `iis-error-${Date.now()}-${Math.random()}`,
-      timestamp,
-      level,
-      service,
-      message,
-      details
-    });
+    // Parse format: timestamp [ERROR] message - Code: Exxxx
+    const match = line.match(/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) \[ERROR\] (.+) - Code: (E\d+)$/);
+    if (match) {
+      const [, timestamp, message, errorCode] = match;
+      
+      // Look for details on next lines
+      let details = `Error Code: ${errorCode}`;
+      if (i + 1 < lines.length && lines[i + 1].trim().startsWith('Source:')) {
+        details += `, ${lines[i + 1].trim()}`;
+        i++; // Skip the source line
+      }
+      if (i + 1 < lines.length && lines[i + 1].trim().startsWith('Details:')) {
+        details += `, ${lines[i + 1].trim()}`;
+        i++; // Skip the details line
+      }
+      
+      logs.push({
+        id: `iis-error-${Date.now()}-${Math.random()}`,
+        timestamp,
+        level: "ERROR",
+        service: "IIS-ErrorLog",
+        message,
+        details
+      });
+    }
   }
   
   return logs;
