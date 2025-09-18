@@ -30,7 +30,7 @@ import type { Product } from "@/components/ProductSelector";
 const mockProducts: Product[] = [
   {
     id: "surepatc",
-    name: "SurePatc",
+    name: "SurePALC",
     description: "Insurance policy patching and management system",
     clients: [
       {
@@ -43,9 +43,9 @@ const mockProducts: Product[] = [
             type: "Test",
             logPath: "/shared/logs/surepatc/apple/test/",
             servers: [
-              { id: "surepatc-app-test-01", name: "SurePatc App Test 01", type: "app", status: "online", ipAddress: "10.0.1.10" },
-              { id: "surepatc-web-test-01", name: "SurePatc Web Test 01", type: "web", status: "online", ipAddress: "10.0.1.11" },
-              { id: "surepatc-db-test-01", name: "SurePatc DB Test 01", type: "database", status: "online", ipAddress: "10.0.1.12" }
+              { id: "surepatc-app-test-01", name: "SurePALC App Test 01", type: "app", status: "online", ipAddress: "10.0.1.10" },
+              { id: "surepatc-web-test-01", name: "SurePALC Web Test 01", type: "web", status: "online", ipAddress: "10.0.1.11" },
+              { id: "surepatc-db-test-01", name: "SurePALC DB Test 01", type: "database", status: "online", ipAddress: "10.0.1.12" }
             ]
           },
           {
@@ -54,9 +54,9 @@ const mockProducts: Product[] = [
             type: "PreProd",
             logPath: "/shared/logs/surepatc/apple/preprod/",
             servers: [
-              { id: "surepatc-app-preprod-01", name: "SurePatc App PreProd 01", type: "app", status: "warning", ipAddress: "10.0.2.10" },
-              { id: "surepatc-web-preprod-01", name: "SurePatc Web PreProd 01", type: "web", status: "online", ipAddress: "10.0.2.11" },
-              { id: "surepatc-db-preprod-01", name: "SurePatc DB PreProd 01", type: "database", status: "online", ipAddress: "10.0.2.12" }
+              { id: "surepatc-app-preprod-01", name: "SurePALC App PreProd 01", type: "app", status: "warning", ipAddress: "10.0.2.10" },
+              { id: "surepatc-web-preprod-01", name: "SurePALC Web PreProd 01", type: "web", status: "online", ipAddress: "10.0.2.11" },
+              { id: "surepatc-db-preprod-01", name: "SurePALC DB PreProd 01", type: "database", status: "online", ipAddress: "10.0.2.12" }
             ]
           },
           {
@@ -65,11 +65,11 @@ const mockProducts: Product[] = [
             type: "Prod",
             logPath: "/shared/logs/surepatc/apple/prod/",
             servers: [
-              { id: "surepatc-app-prod-01", name: "SurePatc App Prod 01", type: "app", status: "online", ipAddress: "10.0.3.10" },
-              { id: "surepatc-app-prod-02", name: "SurePatc App Prod 02", type: "app", status: "online", ipAddress: "10.0.3.15" },
-              { id: "surepatc-web-prod-01", name: "SurePatc Web Prod 01", type: "web", status: "online", ipAddress: "10.0.3.11" },
-              { id: "surepatc-db-prod-01", name: "SurePatc DB Prod 01", type: "database", status: "online", ipAddress: "10.0.3.12" },
-              { id: "surepatc-apppool-prod-01", name: "SurePatc App Pool 01", type: "apppool", status: "online", ipAddress: "10.0.3.13" }
+              { id: "surepatc-app-prod-01", name: "SurePALC App Prod 01", type: "app", status: "online", ipAddress: "10.0.3.10" },
+              { id: "surepatc-app-prod-02", name: "SurePALC App Prod 02", type: "app", status: "online", ipAddress: "10.0.3.15" },
+              { id: "surepatc-web-prod-01", name: "SurePALC Web Prod 01", type: "web", status: "online", ipAddress: "10.0.3.11" },
+              { id: "surepatc-db-prod-01", name: "SurePALC DB Prod 01", type: "database", status: "online", ipAddress: "10.0.3.12" },
+              { id: "surepatc-apppool-prod-01", name: "SurePALC App Pool 01", type: "apppool", status: "online", ipAddress: "10.0.3.13" }
             ]
           }
         ]

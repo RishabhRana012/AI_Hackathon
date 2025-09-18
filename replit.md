@@ -2,7 +2,7 @@
 
 ## Overview
 
-The DevOps AI Dashboard is an enterprise-grade infrastructure management and automation platform designed specifically for Insurity's multi-product environment. This application provides AI-powered DevOps capabilities including intelligent log analysis, automated playbook execution, and comprehensive server monitoring across different insurance products (SurePatc, Claims Processing, Customer Portal, etc.).
+The DevOps AI Dashboard is an enterprise-grade infrastructure management and automation platform designed specifically for Insurity's multi-product environment. This application provides AI-powered DevOps capabilities including intelligent log analysis, automated playbook execution, and comprehensive server monitoring across different insurance products (SurePALC, Claims Processing, Customer Portal, etc.).
 
 The system serves as a centralized command center for managing complex distributed systems, allowing both administrators and clients to monitor, troubleshoot, and automate operational tasks across test, pre-production, and production environments. Key features include real-time server status monitoring, AI-driven chat interface for log queries, Ansible playbook management, and role-based access control for multi-tenant operations.
 
