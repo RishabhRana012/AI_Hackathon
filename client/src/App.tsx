@@ -14,6 +14,10 @@ import { TopNavLayout } from "@/components/layouts/TopNavLayout";
 import { CentralHubLayout } from "@/components/layouts/CentralHubLayout";
 import { SplitLayout } from "@/components/layouts/SplitLayout";
 import Dashboard from "@/pages/Dashboard";
+import AIAnalysis from "@/pages/AIAnalysis";
+import AILogsViewer from "@/pages/AILogsViewer";
+import Playbooks from "@/pages/Playbooks";
+import InfraLayout from "@/pages/InfraLayout";
 import ProductOverview from "@/pages/ProductOverview";
 import Products from "@/pages/Products";
 import NotFound from "@/pages/not-found";
@@ -261,7 +265,7 @@ function Router({
         />
       } />
       <Route path="/ai-analysis" component={() => 
-        <Dashboard 
+        <AIAnalysis 
           selectedProduct={selectedProduct}
           selectedClient={selectedClient}
           selectedEnvironment={selectedEnvironment}
@@ -269,7 +273,7 @@ function Router({
         />
       } />
       <Route path="/logs" component={() => 
-        <Dashboard 
+        <AILogsViewer 
           selectedProduct={selectedProduct}
           selectedClient={selectedClient}
           selectedEnvironment={selectedEnvironment}
@@ -277,7 +281,7 @@ function Router({
         />
       } />
       <Route path="/playbooks" component={() => 
-        <Dashboard 
+        <Playbooks 
           selectedProduct={selectedProduct}
           selectedClient={selectedClient}
           selectedEnvironment={selectedEnvironment}
@@ -285,7 +289,7 @@ function Router({
         />
       } />
       <Route path="/monitoring" component={() => 
-        <Dashboard 
+        <InfraLayout 
           selectedProduct={selectedProduct}
           selectedClient={selectedClient}
           selectedEnvironment={selectedEnvironment}
