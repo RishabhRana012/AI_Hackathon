@@ -76,35 +76,16 @@ export function UserLogin({ onLogin }: UserLoginProps) {
   };
 
   return (
-    <div 
-      className="min-h-screen flex items-center justify-center p-4 relative"
-      style={{
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url(${bannerImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
-      }}
-    >
-      <Card className="w-full max-w-md bg-background/95 backdrop-blur-sm border-border/50">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50">
+      <Card className="w-full max-w-md bg-white shadow-lg border">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4">
-            <img 
-              src="https://insurity.com/sites/default/files/insurity-logo-fc-footer.svg" 
-              alt="Insurity Logo" 
-              className="h-12 mx-auto mb-2"
-              onError={(e) => {
-                const img = e.currentTarget;
-                img.style.display = 'none';
-                const fallback = img.nextElementSibling as HTMLElement;
-                if (fallback) fallback.style.display = 'flex';
-              }}
-            />
-            <div className="hidden h-12 w-12 rounded-lg bg-primary flex items-center justify-center mx-auto">
-              <Shield className="h-6 w-6 text-primary-foreground" />
-            </div>
+          <div className="mx-auto mb-6">
+            <h1 className="text-4xl font-bold text-black mb-4" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+              insurity
+            </h1>
           </div>
-          <CardTitle className="text-2xl">OpsIntelligence Platform</CardTitle>
-          <p className="text-muted-foreground">Insurity Infrastructure Management</p>
+          <CardTitle className="text-2xl text-gray-900 mb-2">OpsIntelligence Platform</CardTitle>
+          <p className="text-gray-600">Insurity Infrastructure Management</p>
         </CardHeader>
 
         <CardContent className="space-y-4">
@@ -146,7 +127,7 @@ export function UserLogin({ onLogin }: UserLoginProps) {
           <Button
             onClick={handleLogin}
             disabled={isLoading}
-            className="w-full"
+            className="w-full bg-blue-500 hover:bg-blue-600 text-white"
             data-testid="button-login"
           >
             {isLoading ? (
