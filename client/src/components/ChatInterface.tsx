@@ -57,20 +57,81 @@ export function ChatInterface({
     console.log(`AI query: ${inputValue.trim()} for product: ${selectedProduct}`);
     onLogQuery(inputValue.trim(), selectedProduct);
 
-    // Simulate AI response (in real app, this would call your OpenAI API)
-    setTimeout(() => {
-      const aiMessage: ChatMessage = {
-        id: (Date.now() + 1).toString(),
-        type: "ai", 
-        content: selectedProduct 
-          ? `I analyzed the logs for ${selectedProduct} regarding "${inputValue.trim()}". Found 3 relevant entries in the application logs showing database connection timeouts around 14:32. This suggests a potential connection pool exhaustion issue.`
-          : "Please select a product first to analyze its logs. I can help you investigate server issues, error patterns, and performance problems once you choose a product.",
-        timestamp: new Date(),
-        sources: selectedProduct ? ["app-server-01.log", "database-01.log", "error.log"] : undefined,
-      };
-      setMessages(prev => [...prev, aiMessage]);
-      setIsLoading(false);
-    }, 2000);
+    // Fetch real logs and analyze them (in real app, this would also call OpenAI API)
+    if (selectedProduct && selectedClient && selectedEnvironment) {
+      try {
+        const response = await fetch(`/api/logs/${selectedProduct}/${selectedClient}/${selectedEnvironment}`);
+        const data = await response.json();
+        
+        const logs = data.logs || [];
+        const errorLogs = logs.filter((log: any) => log.level === "ERROR");
+        const warnLogs = logs.filter((log: any) => log.level === "WARN");
+        const query = inputValue.trim().toLowerCase();
+        const relevantLogs = logs.filter((log: any) => 
+          log.message.toLowerCase().includes(query) || 
+          log.service.toLowerCase().includes(query)
+        );
+        
+        let aiContent = "";
+        let sources: string[] = [];
+        
+        if (relevantLogs.length > 0) {
+          const recentLog = relevantLogs[0];
+          aiContent = `I found ${relevantLogs.length} log entries related to "${inputValue.trim()}" in your ${selectedEnvironment} environment. `;
+          
+          if (errorLogs.length > 0) {
+            aiContent += `I detected ${errorLogs.length} ERROR level entries. `;
+            const recentError = errorLogs[0];
+            aiContent += `Most recent error: "${recentError.message}" from ${recentError.service}. `;
+          }
+          
+          if (warnLogs.length > 0) {
+            aiContent += `Also found ${warnLogs.length} WARNING level entries that may need attention. `;
+          }
+          
+          aiContent += `Based on the log analysis, I recommend checking the ${recentLog.service} service for potential issues.`;
+          sources = Array.from(new Set(logs.map((log: any) => log.service)));
+        } else {
+          aiContent = `I analyzed ${logs.length} log entries but couldn't find specific matches for "${inputValue.trim()}". However, I found ${errorLogs.length} errors and ${warnLogs.length} warnings in your ${selectedEnvironment} environment that might be worth investigating.`;
+          sources = logs.length > 0 ? Array.from(new Set(logs.map((log: any) => log.service))) : [];
+        }
+        
+        setTimeout(() => {
+          const aiMessage: ChatMessage = {
+            id: (Date.now() + 1).toString(),
+            type: "ai",
+            content: aiContent,
+            timestamp: new Date(),
+            sources,
+          };
+          setMessages(prev => [...prev, aiMessage]);
+          setIsLoading(false);
+        }, 1500);
+        
+      } catch (error) {
+        setTimeout(() => {
+          const aiMessage: ChatMessage = {
+            id: (Date.now() + 1).toString(),
+            type: "ai",
+            content: "I encountered an error while analyzing your logs. Please make sure the environment is properly configured and try again.",
+            timestamp: new Date(),
+          };
+          setMessages(prev => [...prev, aiMessage]);
+          setIsLoading(false);
+        }, 1000);
+      }
+    } else {
+      setTimeout(() => {
+        const aiMessage: ChatMessage = {
+          id: (Date.now() + 1).toString(),
+          type: "ai",
+          content: "Please select a product, client, and environment first to analyze logs. I can help you investigate server issues, error patterns, and performance problems once you choose a specific environment.",
+          timestamp: new Date(),
+        };
+        setMessages(prev => [...prev, aiMessage]);
+        setIsLoading(false);
+      }, 1000);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {

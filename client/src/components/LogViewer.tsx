@@ -44,61 +44,33 @@ export function LogViewer({
   const [selectedService, setSelectedService] = useState<string>("all");
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  // Mock log data - in real app this would fetch from your log aggregation service
-  const mockLogs: LogEntry[] = [
-    {
-      id: "1",
-      timestamp: "2024-09-16 14:32:15",
-      level: "ERROR",
-      service: "app-server-01",
-      message: "Database connection timeout after 30s",
-      details: "Connection pool exhausted. Active connections: 50/50"
-    },
-    {
-      id: "2", 
-      timestamp: "2024-09-16 14:32:10",
-      level: "WARN",
-      service: "web-server-01",
-      message: "High memory usage detected: 85%",
-      details: "Memory threshold exceeded. Consider scaling."
-    },
-    {
-      id: "3",
-      timestamp: "2024-09-16 14:31:45",
-      level: "INFO",
-      service: "database-01",
-      message: "Backup completed successfully",
-      details: "Backup size: 2.4GB, Duration: 45s"
-    },
-    {
-      id: "4",
-      timestamp: "2024-09-16 14:30:22",
-      level: "ERROR", 
-      service: "app-server-01",
-      message: "Failed to process claim submission",
-      details: "ClaimID: CLM-123456, Error: Validation failed for required field 'policy_number'"
-    },
-    {
-      id: "5",
-      timestamp: "2024-09-16 14:29:18",
-      level: "DEBUG",
-      service: "rsp-server-01",
-      message: "API request processed",
-      details: "Endpoint: /api/claims/submit, Duration: 125ms, Status: 200"
+  const fetchLogs = async () => {
+    if (!selectedProduct || !selectedClient || !selectedEnvironment) {
+      setLogs([]);
+      return;
     }
-  ]; // todo: remove mock functionality
+
+    setIsRefreshing(true);
+    try {
+      const response = await fetch(`/api/logs/${selectedProduct}/${selectedClient}/${selectedEnvironment}`);
+      const data = await response.json();
+      
+      if (data.logs) {
+        setLogs(data.logs);
+      } else {
+        console.warn("No logs found:", data.error);
+        setLogs([]);
+      }
+    } catch (error) {
+      console.error("Error fetching logs:", error);
+      setLogs([]);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   useEffect(() => {
-    // Simulate loading logs based on selected environment
-    if (selectedProduct && selectedClient && selectedEnvironment) {
-      setIsRefreshing(true);
-      setTimeout(() => {
-        setLogs(mockLogs);
-        setIsRefreshing(false);
-      }, 1000);
-    } else {
-      setLogs([]);
-    }
+    fetchLogs();
   }, [selectedProduct, selectedClient, selectedEnvironment]);
 
   useEffect(() => {
@@ -132,10 +104,7 @@ export function LogViewer({
 
   const handleRefresh = () => {
     console.log(`Refreshing logs for product: ${selectedProduct}`);
-    setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
-    }, 1500);
+    fetchLogs();
   };
 
   const handleExport = () => {
