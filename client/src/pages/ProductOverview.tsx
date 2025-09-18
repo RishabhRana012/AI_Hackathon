@@ -114,6 +114,10 @@ export default function ProductOverview({ products, onProductSelect, userRole, u
                   size="sm" 
                   className="w-full"
                   data-testid={`button-manage-${product.id}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onProductSelect(product.id);
+                  }}
                 >
                   Manage Infrastructure
                 </Button>
